@@ -1,0 +1,141 @@
+/* src/components/MessageFromMD/MessageFromMD.css */
+
+/* PAGE CONTAINER */
+.message-md-page {
+  width: 100%;
+}
+
+/* HERO SECTION - Separated */
+.message-md-hero-section {
+  width: 100%;
+  background: linear-gradient(135deg, #e7e5ff, #f4f3ff);
+  padding: 150px 10px 80px 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  margin-bottom: 60px;
+}
+
+.message-md-title {
+  font-size: 40px;
+  font-weight: 700;
+  color: #1b1b1b;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+}
+
+.message-md-breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  color: #666;
+}
+
+.message-md-breadcrumb-link {
+  color: #6d28d9;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.message-md-breadcrumb-link:hover {
+  color: #4a2faa;
+  text-decoration: underline;
+}
+
+/* PAGE WRAPPER */
+.message-md-wrapper {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  font-family: "Poppins", sans-serif;
+  padding-bottom: 60px;
+}
+
+/* MESSAGE CONTENT SECTION */
+.message-md-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 45px;
+  padding: 45px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid #6d28d9;
+}
+
+/* IMAGE */
+.message-md-photo {
+  flex-shrink: 0;
+}
+
+.message-md-image {
+  width: 500px;
+  height: 750px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+/* TEXT */
+.message-md-text {
+  flex: 1;
+  font-size: 17.5px;
+  color: #3b3b3b;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  line-height: 1.85;
+}
+
+.message-md-paragraph {
+  margin: 0;
+}
+
+/* Highlight Quote */
+.message-md-highlight {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 14px 20px;
+  background: #f3edff;
+  border-left: 4px solid #6d28d9;
+  border-radius: 8px;
+  color: #4a2faa;
+  margin-bottom: 10px;
+}
+
+.message-md-signature {
+  font-weight: 700;
+  font-size: 21px;
+  color: #190932;
+  margin-top: 10px;
+  text-align: right;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .message-md-section {
+    flex-direction: column;
+    padding: 30px;
+    gap: 30px;
+  }
+
+  .message-md-image {
+    max-width: 300px;
+    height: 320px;
+  }
+
+  .message-md-wrapper {
+    width: 95%;
+  }
+
+  .message-md-title {
+    font-size: 30px;
+  }
+  
+  .message-md-hero-section {
+    height: 300px;
+    padding: 100px 20px;
+    margin-bottom: 40px;
+  }
+}

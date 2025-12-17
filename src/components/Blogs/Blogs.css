@@ -1,0 +1,203 @@
+/* Blogs.css */
+
+/* HERO BANNER (Like CareerCounseling) */
+.blogs-hero {
+  position: relative;
+  height: 350px;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('https://img.freepik.com/free-photo/travel-concept-with-worldwide-landmarks_23-2149153263.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top:60px;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.blogs-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.blogs-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.blogs-hero-title {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.blogs-hero-subtitle {
+  font-size: 16px;
+  margin-bottom: 30px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+}
+
+/* BREADCRUMB */
+.blogs-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.blogs-breadcrumb-link {
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s;
+}
+
+.blogs-breadcrumb-link:hover {
+  color: #f0f0f0;
+  text-decoration: underline;
+}
+
+.blogs-breadcrumb-divider {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.blogs-breadcrumb-current {
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* BLOG CONTAINER */
+.blogs-container {
+  width: 85%;
+  margin: 0 auto;
+  padding: 0 0 60px 0;
+}
+
+/* GRID */
+.blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+/* CARD */
+.blog-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.12);
+  transition: 0.3s;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+.blog-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* CONTENT */
+.blog-content {
+  padding: 18px 20px 22px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-date {
+  font-size: 14px;
+  color: #d97706;
+  margin-bottom: 8px;
+}
+
+.blog-heading {
+  font-size: 17px;
+  font-weight: 600;
+  color: #222;
+  line-height: 1.4;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+/* READ MORE */
+.blog-read {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e11d48;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.blog-read span {
+  font-size: 14px;
+  margin-top: 1px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .blogs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .blogs-hero-title {
+    font-size: 36px;
+  }
+  
+  .blogs-hero-subtitle {
+    font-size: 18px;
+  }
+  
+  .blogs-hero {
+    height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .blogs-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .blogs-container {
+    width: 90%;
+  }
+  
+  .blogs-hero-title {
+    font-size: 30px;
+  }
+  
+  .blogs-hero-subtitle {
+    font-size: 16px;
+  }
+  
+  .blogs-hero {
+    height: 300px;
+  }
+  
+  .blogs-breadcrumb {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,229 @@
+/* ============================
+   FOOTER WRAPPER
+============================ */
+.footer-wrapper {
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================
+   MAIN FOOTER CONTENT
+============================ */
+.footer-main {
+  max-width: 1400px;
+  margin: 0 auto;
+
+  padding: 60px 20px 40px;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.5fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+/* ============================
+   BRAND SECTION
+============================ */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-logo {
+  height: 60px;
+  width: 200px;
+  margin-right:50px;
+  
+}
+
+.footer-desc {
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ============================
+   FOOTER SECTIONS
+============================ */
+.footer-section h4 {
+  color: #f59e0b;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.footer-section h4::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #f59e0b;
+  border-radius: 2px;
+}
+
+/* ============================
+   CONTACT INFO - SIMPLE TEXT
+============================ */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-info p {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ============================
+   SOCIAL SECTION
+============================ */
+/* ============================
+   FOOTER SOCIAL ICONS - UNIQUE CLASSES
+============================ */
+.footer-social-icons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-social-icon:hover {
+  background: #f59e0b;
+  color: #1a0c31;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(245, 158, 11, 0.3);
+}
+
+/* ============================
+   FOOTER BOTTOM
+============================ */
+.footer-bottom {
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin: 5px 0;
+}
+
+.footer-bottom span {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+/* ============================
+   RESPONSIVE DESIGN
+============================ */
+
+/* ============================
+   RESPONSIVE DESIGN
+============================ */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 20px 30px;
+    text-align: center;
+  }
+
+  .footer-brand,
+  .footer-section,
+  .contact-info {
+    text-align: center;
+    align-items: center;
+  }
+
+  .footer-section h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer-social-icons {
+    justify-content: center;
+  }
+
+  .footer-logo {
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .footer-main {
+    padding: 30px 15px 25px;
+    gap: 25px;
+  }
+
+  .footer-logo {
+    height: 50px;
+    width: 150px;
+    margin: 0 auto;      /* FIXED */
+  }
+
+  .footer-desc {
+    font-size: 0.95rem;
+  }
+
+  .footer-section h4 {
+    font-size: 1.1rem;
+  }
+
+  .contact-info p {
+    font-size: 0.85rem;
+  }
+
+  .footer-social-icons {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .footer-social-icon {
+    width: 36px;
+    height: 36px;
+    margin: 0;           /* IMPORTANT */
+  }
+
+  .footer-bottom {
+    padding: 15px 0;
+  }
+
+  .footer-bottom p {
+    font-size: 0.85rem;
+  }
+}

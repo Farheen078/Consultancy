@@ -1,0 +1,743 @@
+/* CareerCounseling.css - WITH SCROLL-TRIGGERED ANIMATIONS - RESPONSIVE FIXED */
+
+/* ====================================================
+   CAREER COUNSELING PAGE - UNIQUE CLASS NAMES ONLY
+==================================================== */
+
+.career-counseling-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* HERO SECTION */
+.career-counseling-hero {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+  color: white;
+  padding: 120px 20px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-top: 60px; /* Adjust for fixed navbar */
+}
+
+.career-counseling-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.career-counseling-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.career-counseling-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  color: white;
+}
+
+.career-counseling-subtitle {
+  font-size: 16px;
+  color: #e3f2fd;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.career-counseling-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  flex-wrap: wrap;
+}
+
+.career-counseling-breadcrumb-link {
+  color: #bbdefb;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.3s;
+}
+
+.career-counseling-breadcrumb-link:hover {
+  color: #ffd54f;
+}
+
+.career-counseling-breadcrumb-divider {
+  color: #bbdefb;
+}
+
+.career-counseling-breadcrumb-current {
+  color: #ffd54f;
+  font-weight: 600;
+}
+
+/* SECTION COMMON STYLES */
+.career-counseling-section-header {
+  text-align: center;
+  margin-bottom: 50px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 20px;
+}
+
+.career-counseling-section-title {
+  font-size: 2rem;
+  color: #1a237e;
+  margin-bottom: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.career-counseling-section-subtitle {
+  font-size: 1.1rem;
+  color: #546e7a;
+  line-height: 1.6;
+}
+
+/* WHY SECTION */
+.career-counseling-why-section {
+  padding: 60px 20px;
+  background-color: #f8f9fa;
+  width: 100%;
+}
+
+.career-counseling-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.career-counseling-benefit-card {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-top: 4px solid #3949ab;
+  opacity: 0;
+  transform: translateY(30px);
+  width: 100%;
+}
+
+.career-counseling-benefit-card.animated {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.career-counseling-benefit-card.animated:nth-child(1) { animation-delay: 0.1s; }
+.career-counseling-benefit-card.animated:nth-child(2) { animation-delay: 0.2s; }
+.career-counseling-benefit-card.animated:nth-child(3) { animation-delay: 0.3s; }
+
+.career-counseling-benefit-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.career-counseling-benefit-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #3949ab, #5c6bc0);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 1.5rem;
+}
+
+.career-counseling-benefit-title {
+  font-size: 1.3rem;
+  color: #1a237e;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.career-counseling-benefit-text {
+  color: #546e7a;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* APPROACH SECTION WITH SCROLL-TRIGGERED ANIMATIONS */
+.career-counseling-approach-section {
+  padding: 60px 20px;
+  background-color: white;
+  overflow: hidden;
+  width: 100%;
+}
+
+.career-counseling-process-timeline {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  padding: 0 15px;
+}
+
+/* Timeline line - initially hidden */
+.career-counseling-process-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, #3949ab, #5c6bc0);
+  transform: translateX(-50%);
+  height: 0;
+}
+
+/* Animate timeline line when section is in view */
+.career-counseling-approach-section.animated .career-counseling-process-timeline::before {
+  animation: drawLine 1s ease-out forwards;
+}
+
+/* Process steps - initially hidden */
+.career-counseling-process-step {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+  position: relative;
+  opacity: 0;
+}
+
+/* Step numbers */
+.career-counseling-step-number {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #3949ab, #5c6bc0);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  z-index: 2;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 15px rgba(57, 73, 171, 0.3);
+}
+
+/* Add pulse animation only when animated */
+.career-counseling-process-step.animated .career-counseling-step-number {
+  animation: pulse 2s infinite 1s;
+}
+
+/* Animation for odd steps (left side) when in view */
+.career-counseling-process-step.animated:nth-child(odd) {
+  animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+/* Animation for even steps (right side) when in view */
+.career-counseling-process-step.animated:nth-child(even) {
+  animation: slideInFromRight 0.8s ease-out forwards;
+}
+
+/* Staggered delays for step animations */
+.career-counseling-process-step.animated:nth-child(1) { animation-delay: 0.2s; }
+.career-counseling-process-step.animated:nth-child(2) { animation-delay: 0.4s; }
+.career-counseling-process-step.animated:nth-child(3) { animation-delay: 0.6s; }
+.career-counseling-process-step.animated:nth-child(4) { animation-delay: 0.8s; }
+
+.career-counseling-process-step:nth-child(odd) {
+  flex-direction: row;
+}
+
+.career-counseling-process-step:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+/* Step content */
+.career-counseling-step-content {
+  width: calc(50% - 5px);
+  background: white;
+  padding: 25px 20px 10px 50px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #ffd54f;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Content animation when in view */
+.career-counseling-process-step.animated .career-counseling-step-content {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Content animation delays */
+.career-counseling-process-step.animated:nth-child(1) .career-counseling-step-content { animation-delay: 0.4s; }
+.career-counseling-process-step.animated:nth-child(2) .career-counseling-step-content { animation-delay: 0.6s; }
+.career-counseling-process-step.animated:nth-child(3) .career-counseling-step-content { animation-delay: 0.8s; }
+.career-counseling-process-step.animated:nth-child(4) .career-counseling-step-content { animation-delay: 1.0s; }
+
+.career-counseling-process-step:nth-child(even) .career-counseling-step-content {
+  border-left: none;
+  border-right: 4px solid #ffd54f;
+}
+
+.career-counseling-step-title {
+  font-size: 1.2rem;
+  color: #1a237e;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.career-counseling-step-text {
+  color: #546e7a;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* WHO SECTION */
+.career-counseling-who-section {
+  padding: 60px 20px;
+  background-color: #f8f9fa;
+  width: 100%;
+}
+
+.career-counseling-target-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.career-counseling-target-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s;
+  opacity: 0;
+  transform: translateY(30px);
+  width: 100%;
+}
+
+.career-counseling-target-card.animated {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.career-counseling-target-card.animated:nth-child(1) { animation-delay: 0.1s; }
+.career-counseling-target-card.animated:nth-child(2) { animation-delay: 0.2s; }
+.career-counseling-target-card.animated:nth-child(3) { animation-delay: 0.3s; }
+.career-counseling-target-card.animated:nth-child(4) { animation-delay: 0.4s; }
+
+.career-counseling-target-card:hover {
+  transform: translateY(-5px);
+}
+
+.career-counseling-target-icon {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #ffd54f, #ffca28);
+  color: #1a237e;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.career-counseling-target-content {
+  flex: 1;
+}
+
+.career-counseling-target-title {
+  font-size: 1.1rem;
+  color: #1a237e;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.career-counseling-target-text {
+  color: #546e7a;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+/* ============================
+   ANIMATIONS
+============================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawLine {
+  from {
+    height: 0;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(57, 73, 171, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(57, 73, 171, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(57, 73, 171, 0);
+  }
+}
+
+/* ============================
+   RESPONSIVE DESIGN
+============================ */
+
+/* Large Desktop */
+@media (min-width: 1400px) {
+  .career-counseling-hero {
+    padding: 140px 20px 70px;
+  }
+  
+  .career-counseling-title {
+    font-size: 40px;
+  }
+  
+  .career-counseling-benefits-grid {
+    gap: 30px;
+  }
+  
+  .career-counseling-target-grid {
+    gap: 25px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .career-counseling-hero {
+    padding: 110px 20px 50px;
+  }
+  
+  .career-counseling-title {
+    font-size: 34px;
+  }
+  
+  .career-counseling-section-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Small Tablet */
+@media (max-width: 900px) {
+  .career-counseling-title {
+    font-size: 32px;
+  }
+  
+  .career-counseling-process-timeline::before {
+    left: 30px;
+  }
+  
+  .career-counseling-process-step {
+    flex-direction: column !important;
+    align-items: flex-start;
+    margin-left: 60px;
+    margin-bottom: 30px;
+  }
+  
+  .career-counseling-process-step.animated {
+    animation: fadeInUp 0.8s ease-out forwards !important;
+  }
+  
+  .career-counseling-process-step.animated:nth-child(1) { animation-delay: 0.1s; }
+  .career-counseling-process-step.animated:nth-child(2) { animation-delay: 0.2s; }
+  .career-counseling-process-step.animated:nth-child(3) { animation-delay: 0.3s; }
+  .career-counseling-process-step.animated:nth-child(4) { animation-delay: 0.4s; }
+  
+  .career-counseling-step-number {
+    position: absolute;
+    left: -60px;
+    transform: none;
+  }
+  
+  .career-counseling-step-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 25px 20px 10px 20px;
+  }
+  
+  .career-counseling-process-step.animated .career-counseling-step-content {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .career-counseling-process-step.animated:nth-child(1) .career-counseling-step-content { animation-delay: 0.2s; }
+  .career-counseling-process-step.animated:nth-child(2) .career-counseling-step-content { animation-delay: 0.3s; }
+  .career-counseling-process-step.animated:nth-child(3) .career-counseling-step-content { animation-delay: 0.4s; }
+  .career-counseling-process-step.animated:nth-child(4) .career-counseling-step-content { animation-delay: 0.5s; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .career-counseling-hero {
+    padding: 100px 15px 40px;
+    margin-top: 70px;
+  }
+  
+  .career-counseling-title {
+    font-size: 28px;
+    margin-bottom: 0.8rem;
+  }
+  
+  .career-counseling-subtitle {
+    font-size: 15px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .career-counseling-section-header {
+    margin-bottom: 40px;
+  }
+  
+  .career-counseling-section-title {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+  
+  .career-counseling-section-subtitle {
+    font-size: 1rem;
+  }
+  
+  .career-counseling-why-section,
+  .career-counseling-approach-section,
+  .career-counseling-who-section {
+    padding: 50px 15px;
+  }
+  
+  .career-counseling-benefit-card,
+  .career-counseling-target-card {
+    padding: 20px;
+  }
+  
+  .career-counseling-benefit-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+  }
+  
+  .career-counseling-benefit-title {
+    font-size: 1.2rem;
+  }
+  
+  .career-counseling-benefit-text {
+    font-size: 0.9rem;
+  }
+  
+  .career-counseling-target-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .career-counseling-target-title {
+    font-size: 1rem;
+  }
+  
+  .career-counseling-target-text {
+    font-size: 0.85rem;
+  }
+  
+  .career-counseling-breadcrumb {
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 600px) {
+  .career-counseling-hero {
+    padding: 90px 15px 35px;
+    margin-top: 80px;
+  }
+  
+  .career-counseling-title {
+    font-size: 24px;
+  }
+  
+  .career-counseling-subtitle {
+    font-size: 14px;
+  }
+  
+  .career-counseling-section-title {
+    font-size: 1.4rem;
+  }
+  
+  .career-counseling-benefits-grid,
+  .career-counseling-target-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .career-counseling-step-content {
+    padding: 20px 15px 10px 15px;
+  }
+  
+  .career-counseling-step-title {
+    font-size: 1.1rem;
+  }
+  
+  .career-counseling-step-text {
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 480px) {
+  .career-counseling-hero {
+    padding: 80px 12px 30px;
+    margin-top: 85px;
+  }
+  .career-counseling-page{
+    margin-top:-20px;
+  }
+  
+  .career-counseling-title {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  
+  .career-counseling-subtitle {
+    font-size: 13px;
+  }
+  
+  .career-counseling-breadcrumb {
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  
+  .career-counseling-section-title {
+    font-size: 1.3rem;
+  }
+  
+  .career-counseling-why-section,
+  .career-counseling-approach-section,
+  .career-counseling-who-section {
+    padding: 40px 12px;
+  }
+  
+  .career-counseling-process-timeline::before {
+    left: 25px;
+  }
+  
+  .career-counseling-process-step {
+    margin-left: 50px;
+  }
+  
+  .career-counseling-step-number {
+    left: -50px;
+    width: 45px;
+    height: 45px;
+    font-size: 1.1rem;
+  }
+  
+  .career-counseling-benefit-card {
+    padding: 18px 15px;
+  }
+  
+  .career-counseling-target-card {
+    padding: 18px 15px;
+    gap: 12px;
+  }
+  
+  .career-counseling-target-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+}
+
+/* Very Small Mobile */
+@media (max-width: 360px) {
+  .career-counseling-hero {
+    padding: 70px 10px 25px;
+  }
+  
+  .career-counseling-title {
+    font-size: 20px;
+  }
+  
+  .career-counseling-subtitle {
+    font-size: 12px;
+  }
+  
+  .career-counseling-benefit-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+  }
+  
+  .career-counseling-benefit-title {
+    font-size: 1.1rem;
+  }
+  
+  .career-counseling-step-number {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    left: -45px;
+  }
+  
+  .career-counseling-process-step {
+    margin-left: 45px;
+  }
+}

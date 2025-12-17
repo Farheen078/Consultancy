@@ -1,0 +1,542 @@
+/* TestPreparation.css - FIXED LAYOUT */
+
+/* ====================================================
+   TEST PREPARATION PAGE - PROPER SPACING
+==================================================== */
+
+.test-preparation-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* HERO SECTION */
+.test-preparation-hero {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+  color: white;
+ padding: 150px 10px 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.test-preparation-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.test-preparation-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.test-preparation-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  color: white;
+}
+
+.test-preparation-subtitle {
+  font-size: 18px;
+  color: #e3f2fd;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.test-preparation-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1rem;
+  flex-wrap: wrap;
+}
+
+.test-preparation-breadcrumb-link {
+  color: #bbdefb;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.3s;
+}
+
+.test-preparation-breadcrumb-link:hover {
+  color: #ffffff;
+}
+
+.test-preparation-breadcrumb-divider {
+  color: #bbdefb;
+}
+
+.test-preparation-breadcrumb-current {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* SECTION COMMON STYLES */
+.test-preparation-section-header {
+  text-align: center;
+  margin-bottom: 50px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.test-preparation-section-title {
+  font-size: 32px;
+  color: #1a237e;
+  margin-bottom: 1px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.test-preparation-section-subtitle {
+  font-size: 1.1rem;
+  color: #546e7a;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* INTRODUCTION SECTION */
+.test-preparation-intro {
+  padding: 40px 0;
+  background-color: white;
+}
+
+/* TEST TYPES SECTION - FIXED SPACING */
+.test-types-section {
+  padding: 5px 0;
+  background-color: #f8f9fa;
+}
+
+.test-types-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 60px; /* Space between categories */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.test-type-category {
+  background: white;
+  border-radius: 16px;
+  padding: 40px 60px 20px 60px;
+  box-shadow: 0 5px 20px rgba(26, 35, 126, 0.08);
+}
+
+.test-category-title {
+  font-size: 1.8rem;
+  color: #1a237e;
+  margin-bottom: 35px; /* More space below title */
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.category-icon {
+  color: #3949ab;
+  font-size: 1.8rem;
+}
+
+.test-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Better min width */
+  gap: 30px; /* Proper gap between cards */
+}
+
+.test-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column; /* Changed to column for better spacing */
+  align-items: center;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  height: 100%; /* Ensure equal height */
+  min-height: 220px; /* Minimum height for consistency */
+}
+
+.test-card:hover {
+  transform: translateY(-5px);
+  border-color: #3949ab;
+  box-shadow: 0 10px 25px rgba(26, 35, 126, 0.12);
+  background: white;
+}
+
+.test-card-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #1a237e, #3949ab);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 20px; /* Space below icon */
+}
+
+.test-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.test-card-title {
+  font-size: 1.4rem;
+  color: #1a237e;
+  margin-bottom: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.test-card-description {
+  color: #546e7a;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+  flex: 1; /* Allow description to take available space */
+}
+
+/* APPROACH SECTION */
+.test-approach-section {
+  padding: 80px 0;
+  background-color: white;
+}
+
+.approach-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.approach-step {
+  background: #f8f9fa;
+  border-radius: 16px;
+  padding: 35px 25px;
+  text-align: center;
+  position: relative;
+  border-top: 4px solid #3949ab;
+  transition: transform 0.3s ease;
+}
+
+.approach-step:hover {
+  transform: translateY(-5px);
+  background: white;
+  box-shadow: 0 10px 25px rgba(26, 35, 126, 0.1);
+}
+
+.approach-step-number {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #1a237e, #3949ab);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(26, 35, 126, 0.3);
+}
+
+.approach-step-content {
+  margin-top: 10px;
+}
+
+.approach-step-icon {
+  font-size: 2.5rem;
+  color: #1a237e;
+  margin-bottom: 20px;
+}
+
+.approach-step-title {
+  font-size: 1.3rem;
+  color: #1a237e;
+  margin-bottom: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.approach-step-text {
+  color: #546e7a;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* BENEFITS SECTION */
+.test-benefits-section {
+  padding: 80px 0;
+  background-color: #f8f9fa;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.benefit-card {
+  background: white;
+  border-radius: 16px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(26, 35, 126, 0.08);
+  transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(26, 35, 126, 0.12);
+}
+
+.benefit-icon {
+  font-size: 2.5rem;
+  color: #3949ab;
+  margin-bottom: 20px;
+}
+
+.benefit-title {
+  font-size: 1.3rem;
+  color: #1a237e;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.benefit-text {
+  color: #546e7a;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* CTA SECTION */
+.test-cta-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  color: white;
+}
+
+.test-cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.test-cta-title {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: white;
+  font-weight: 700;
+}
+
+.test-cta-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  color: #e3f2fd;
+  opacity: 0.9;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.test-cta-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.cta-highlight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px 25px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+
+.cta-check-icon {
+  color: #ffd54f;
+  font-size: 1.2rem;
+}
+
+.cta-highlight span {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ============================
+   RESPONSIVE DESIGN - FIXED
+============================ */
+
+/* Large Desktop */
+@media (min-width: 1400px) {
+  .test-cards-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 cards per row on large screens */
+  }
+}
+
+/* Desktop */
+@media (max-width: 1200px) {
+  .test-cards-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row on desktop */
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .test-preparation-title {
+    font-size: 2.5rem;
+  }
+  
+  .test-preparation-section-title {
+    font-size: 2rem;
+  }
+  
+  .test-type-category {
+    padding: 30px;
+  }
+  
+  .approach-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .test-preparation-hero {
+    padding: 100px 15px 50px;
+  }
+  
+  .test-preparation-title {
+    font-size: 2.2rem;
+  }
+  
+  .test-preparation-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .test-preparation-section-header {
+    margin-bottom: 40px;
+  }
+  
+  .test-preparation-section-title {
+    font-size: 1.8rem;
+  }
+  
+  .test-preparation-section-subtitle {
+    font-size: 1rem;
+  }
+  
+  .test-preparation-intro,
+  .test-types-section,
+  .test-approach-section,
+  .test-benefits-section,
+  .test-cta-section {
+    padding: 60px 0;
+  }
+  
+  .test-type-category {
+    padding: 25px 20px;
+  }
+  
+  .test-category-title {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+  }
+  
+  .test-cards-grid {
+    grid-template-columns: 1fr; /* 1 card per row on mobile */
+    gap: 20px;
+  }
+  
+  .test-card {
+    padding: 25px 20px;
+    min-height: 200px;
+  }
+  
+  .test-card-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+  
+  .approach-steps {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .test-card,
+  .approach-step,
+  .benefit-card {
+    padding: 25px 20px;
+  }
+  
+  .test-cta-title {
+    font-size: 1.9rem;
+  }
+  
+  .test-cta-highlights {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .test-preparation-breadcrumb {
+    font-size: 0.9rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .test-preparation-title {
+    font-size: 1.9rem;
+  }
+  
+  .test-preparation-section-title {
+    font-size: 1.6rem;
+  }
+  
+  .test-card-title {
+    font-size: 1.2rem;
+  }
+}

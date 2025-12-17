@@ -1,0 +1,267 @@
+/* src/components/Admin/AdminLoginModal.css */
+/* All classes prefixed with sdc-adml- for Admin Login Modal */
+
+/* Modal Overlay - Blur Effect */
+.sdc-adml-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: sdc-adml-fadeIn 0.3s ease-out;
+}
+
+@keyframes sdc-adml-fadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Modal Container */
+.sdc-adml-modal-container {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  animation: sdc-adml-slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+@keyframes sdc-adml-slideIn {
+  from {
+    transform: translateY(-30px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Modal Header */
+.sdc-adml-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 30px;
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+  color: white;
+}
+
+.sdc-adml-modal-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+}
+
+.sdc-adml-modal-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 20px;
+}
+
+.sdc-adml-modal-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+/* Modal Body */
+.sdc-adml-modal-body {
+  padding: 30px;
+}
+
+/* Alert Messages */
+.sdc-adml-alert {
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  font-weight: 500;
+  animation: sdc-adml-shake 0.5s;
+}
+
+@keyframes sdc-adml-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.sdc-adml-alert.error {
+  background: #ffebee;
+  color: #c62828;
+  border-left: 4px solid #c62828;
+}
+
+.sdc-adml-alert.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-left: 4px solid #2e7d32;
+}
+
+/* Input Groups */
+.sdc-adml-input-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.sdc-adml-input-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #667eea;
+  font-size: 18px;
+}
+
+.sdc-adml-input {
+  width: 100%;
+  padding: 16px 20px 16px 50px;
+  border: 2px solid #e1e5e9;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s;
+  background: #f8f9fa;
+}
+
+.sdc-adml-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Buttons */
+.sdc-adml-btn-primary {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 20px;
+}
+
+.sdc-adml-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.sdc-adml-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.sdc-adml-btn-secondary {
+  width: 100%;
+  padding: 16px;
+  background: #f5f7fb;
+  color: #2d1b69;
+  border: 2px solid #e1e5e9;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.sdc-adml-btn-secondary:hover {
+  background: #e8ecf4;
+  border-color: #2d1b69;
+}
+
+/* Form Footer */
+.sdc-adml-form-footer {
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e1e5e9;
+}
+
+.sdc-adml-link-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 5px;
+  transition: color 0.3s;
+}
+
+.sdc-adml-link-btn:hover {
+  color: #1a0c31;
+  text-decoration: underline;
+}
+
+/* Forgot Password Text */
+.sdc-adml-forgot-text {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* Modal Actions */
+.sdc-adml-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Modal Note */
+.sdc-adml-modal-note {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e1e5e9;
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .sdc-adml-modal-container {
+    margin: 20px;
+    border-radius: 15px;
+  }
+  
+  .sdc-adml-modal-header {
+    padding: 20px;
+  }
+  
+  .sdc-adml-modal-body {
+    padding: 25px 20px;
+  }
+  
+  .sdc-adml-modal-title {
+    font-size: 20px;
+  }
+}

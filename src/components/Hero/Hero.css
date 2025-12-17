@@ -1,0 +1,160 @@
+
+/* HERO SECTION */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: url("../../assets/home/slider.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 0 2rem;
+  overflow: hidden;
+}
+/* Fix for arrow icon alignment */
+.arrow-icon {
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+/* Optional: Add hover animation */
+.btn-primary:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Dark overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.38);
+}
+
+/* TEXT AREA */
+.hero-content {
+  position: relative;
+  color: white;
+  max-width: 650px;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size:40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color:#e28b08;
+  margin-left:45px;
+}
+
+.hero-content h1 span {
+  color:var(--primary-purple);
+}
+
+.hero-subtext {
+  margin-top: 1rem;
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-left:45px;
+}
+
+/* BUTTONS */
+.hero-btns {
+  margin-top: 2rem;
+  margin-left:45px;
+}
+
+.btn-primary,
+.btn-outline {
+  padding: 9px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: var(--accent-yellow);
+  color: black;
+  border: none;
+  margin-right: 1rem;
+}
+
+.btn-primary:hover {
+  background: #e59e0b;
+  transform: scale(1.05);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--text-dark);
+}
+
+
+
+/* ============================
+   RESPONSIVE DESIGN
+============================ */
+@media (max-width: 992px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-features {
+    bottom: 4%;
+    gap: 0.8rem;
+  }
+
+  .feature-box {
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 5rem 1rem 3rem;
+    text-align: center;
+    justify-content: flex-start;
+  }
+  .hero-content h1 span{
+    color:#e28b08;
+  }
+
+
+  .hero-features {
+    flex-direction: column;
+    bottom: 3%;
+    width: 90%;
+  }
+
+  .feature-box {
+    width: 100%;
+  }
+  
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 26px;
+    padding-top:100px;
+    margin-top:-30px;
+  }
+  .btn-primary{
+    margin:20px;
+  }
+  .hero-content h1 span{
+    color:#e28b08;
+  }
+  .hero-section{
+     min-height: 70vh;
+  }
+
+ 
+}

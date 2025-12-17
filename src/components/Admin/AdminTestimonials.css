@@ -1,0 +1,813 @@
+/* src/components/Admin/AdminTestimonials.css */
+.sdc-admin-testimonials {
+  padding: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Header */
+.sdc-admin-testimonials-header {
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e1e5e9;
+}
+
+.sdc-admin-testimonials-title {
+  color: #1a0c31;
+  font-size: 32px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.sdc-admin-testimonials-subtitle {
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Form Section */
+.sdc-admin-testimonials-form-section {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+}
+
+.sdc-admin-testimonials-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.sdc-admin-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.sdc-admin-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.sdc-admin-form-group label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sdc-admin-form-group label small {
+  font-weight: normal;
+  color: #666;
+  margin-left: 5px;
+}
+
+.required {
+  color: #e53e3e;
+}
+
+.sdc-admin-input,
+.sdc-admin-textarea {
+  padding: 12px 16px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.3s;
+  background: #f8f9fa;
+  font-family: inherit;
+}
+
+.sdc-admin-input:focus,
+.sdc-admin-textarea:focus {
+  outline: none;
+  border-color: #2d1b69;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.sdc-admin-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.sdc-admin-form-group small {
+  color: #666;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Image Upload */
+.sdc-admin-image-upload-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.sdc-admin-image-preview {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #e1e5e9;
+  flex-shrink: 0;
+}
+
+.sdc-admin-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sdc-admin-remove-image {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.sdc-admin-remove-image:hover {
+  background: #e53e3e;
+  transform: scale(1.1);
+}
+
+.sdc-admin-upload-area {
+  flex: 1;
+  min-width: 300px;
+}
+
+.sdc-admin-file-input {
+  display: none;
+}
+
+.sdc-admin-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+  border: 3px dashed #e1e5e9;
+  border-radius: 10px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.sdc-admin-upload-label:hover {
+  border-color: #2d1b69;
+  background: #f0f2ff;
+}
+
+.sdc-admin-upload-icon {
+  font-size: 48px;
+  color: #2d1b69;
+  opacity: 0.7;
+}
+
+.sdc-admin-upload-label span {
+  font-weight: 600;
+  color: #2d1b69;
+  font-size: 16px;
+}
+
+.sdc-admin-upload-label small {
+  color: #666;
+  font-size: 13px;
+  margin: 0;
+}
+
+.sdc-admin-file-info {
+  margin-top: 15px;
+  padding: 15px;
+  background: #e8f4ff;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sdc-admin-file-name {
+  font-weight: 500;
+  color: #1a0c31;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.sdc-admin-file-size {
+  color: #666;
+  font-size: 13px;
+  background: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* Checkbox */
+.sdc-admin-checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.sdc-admin-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.sdc-admin-checkbox-text {
+  font-weight: 500;
+  color: #333;
+}
+
+/* Preview Button */
+.sdc-admin-preview-btn {
+  padding: 10px 20px;
+  background: #f0f2ff;
+  color: #2d1b69;
+  border: 2px solid #d1d5ff;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sdc-admin-preview-btn:hover {
+  background: #e0e4ff;
+}
+
+/* Preview Section */
+.sdc-testimonial-preview {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 2px dashed #e1e5e9;
+}
+
+.sdc-testimonial-preview h3 {
+  color: #2d1b69;
+  margin-bottom: 15px;
+}
+
+.sdc-testimonial-preview-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e1e5e9;
+}
+
+.sdc-testimonial-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.sdc-testimonial-preview-header img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2d1b69;
+}
+
+.sdc-testimonial-preview-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2d1b69, #1a0c31);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  border: 3px solid #2d1b69;
+}
+
+.sdc-testimonial-preview-header h4 {
+  margin: 0;
+  color: #1a0c31;
+  font-size: 18px;
+}
+
+.sdc-testimonial-preview-header p {
+  margin: 5px 0 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.sdc-testimonial-preview-quote {
+  color: #333;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 0;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #2d1b69;
+}
+
+/* Form Actions */
+.sdc-admin-form-actions {
+  display: flex;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #e1e5e9;
+  flex-wrap: wrap;
+}
+
+.sdc-admin-btn-primary,
+.sdc-admin-btn-secondary {
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  min-width: 180px;
+}
+
+.sdc-admin-btn-primary {
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+  color: white;
+  border: none;
+}
+
+.sdc-admin-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.sdc-admin-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sdc-admin-btn-secondary {
+  background: #f5f7fb;
+  color: #2d1b69;
+  border: 2px solid #e1e5e9;
+}
+
+.sdc-admin-btn-secondary:hover {
+  background: #e8ecf4;
+  border-color: #2d1b69;
+}
+
+/* Spinner */
+.sdc-admin-spinner-small {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #2d1b69;
+  border-radius: 50%;
+  animation: sdc-admin-spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+/* Testimonials List Section */
+.sdc-admin-testimonials-list-section {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+}
+
+.sdc-admin-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e1e5e9;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.sdc-admin-list-header h2 {
+  color: #1a0c31;
+  font-size: 24px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sdc-admin-list-header h2 small {
+  font-size: 14px;
+  font-weight: normal;
+  color: #666;
+}
+
+.sdc-admin-list-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.sdc-admin-refresh-btn {
+  padding: 10px 20px;
+  background: #f5f7fb;
+  color: #2d1b69;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.sdc-admin-refresh-btn:hover:not(:disabled) {
+  background: #e8ecf4;
+}
+
+.sdc-admin-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading State */
+.sdc-admin-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 20px;
+}
+
+.sdc-admin-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #2d1b69;
+  border-radius: 50%;
+  animation: sdc-admin-spin 1s linear infinite;
+}
+
+@keyframes sdc-admin-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.sdc-admin-loading p {
+  color: #666;
+  font-size: 16px;
+}
+
+/* Empty State */
+.sdc-admin-empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 2px dashed #e1e5e9;
+}
+
+.sdc-admin-empty-state p {
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Testimonials Table */
+.sdc-admin-testimonials-table-container {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #e1e5e9;
+}
+
+.sdc-admin-testimonials-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.sdc-admin-testimonials-table thead {
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+}
+
+.sdc-admin-testimonials-table th {
+  color: white;
+  font-weight: 600;
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 15px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sdc-admin-testimonials-table th:last-child {
+  border-right: none;
+}
+
+.sdc-admin-testimonials-table tbody tr {
+  border-bottom: 1px solid #e1e5e9;
+  transition: background 0.3s;
+}
+
+.sdc-admin-testimonials-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.sdc-admin-testimonials-table tbody tr.inactive {
+  background: #f5f5f5;
+  opacity: 0.7;
+}
+
+.sdc-admin-testimonials-table tbody tr.inactive:hover {
+  background: #eeeeee;
+}
+
+.sdc-admin-testimonials-table td {
+  padding: 15px 20px;
+  vertical-align: middle;
+}
+
+/* Order Cell */
+.sdc-admin-order-cell {
+  text-align: center;
+}
+
+.sdc-admin-order-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.sdc-admin-order-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #f5f7fb;
+  border: 2px solid #e1e5e9;
+  color: #2d1b69;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 12px;
+}
+
+.sdc-admin-order-btn:hover:not(:disabled) {
+  background: #e8ecf4;
+  border-color: #2d1b69;
+}
+
+.sdc-admin-order-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sdc-admin-order-number {
+  font-weight: 700;
+  color: #1a0c31;
+  font-size: 16px;
+  min-width: 30px;
+  text-align: center;
+}
+
+/* Photo Cell */
+.sdc-admin-photo-cell {
+  text-align: center;
+}
+
+.sdc-admin-photo-cell img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2d1b69;
+}
+
+.sdc-admin-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2d1b69, #1a0c31);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 auto;
+  border: 3px solid #2d1b69;
+}
+
+/* Info Cell */
+.sdc-admin-info-cell strong {
+  color: #1a0c31;
+  font-size: 16px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.sdc-admin-info-cell small {
+  color: #666;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.sdc-admin-date {
+  color: #888 !important;
+  font-size: 12px !important;
+}
+
+/* Quote Cell */
+.sdc-admin-quote-cell {
+  max-width: 300px;
+}
+
+.sdc-admin-quote-text {
+  color: #333;
+  font-style: italic;
+  line-height: 1.5;
+  font-size: 14px;
+  max-height: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Status Cell */
+.sdc-admin-status-cell {
+  text-align: center;
+}
+
+.sdc-admin-status-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s;
+  min-width: 100px;
+}
+
+.sdc-admin-status-btn.active {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.sdc-admin-status-btn.inactive {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.sdc-admin-status-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Actions Cell */
+.sdc-admin-actions-cell {
+  min-width: 180px;
+}
+
+.sdc-admin-action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.sdc-admin-edit-btn,
+.sdc-admin-delete-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+}
+
+.sdc-admin-edit-btn {
+  background: #e8f4ff;
+  color: #2d1b69;
+  border: 2px solid #b8d4ff;
+}
+
+.sdc-admin-edit-btn:hover {
+  background: #d4e7ff;
+  border-color: #2d1b69;
+}
+
+.sdc-admin-delete-btn {
+  background: #ffebee;
+  color: #c62828;
+  border: 2px solid #ffcdd2;
+}
+
+.sdc-admin-delete-btn:hover {
+  background: #ffcdd2;
+  border-color: #c62828;
+}
+
+/* Table Footer */
+.sdc-admin-table-footer {
+  padding: 20px;
+  border-top: 1px solid #e1e5e9;
+  background: #f8fafc;
+  border-radius: 0 0 10px 10px;
+}
+
+.sdc-admin-table-footer p {
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sdc-admin-testimonials-table {
+    min-width: 1000px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sdc-admin-testimonials {
+    padding: 20px;
+  }
+  
+  .sdc-admin-form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .sdc-admin-image-upload-container {
+    flex-direction: column;
+  }
+  
+  .sdc-admin-upload-area {
+    min-width: 100%;
+  }
+  
+  .sdc-admin-form-actions {
+    flex-direction: column;
+  }
+  
+  .sdc-admin-btn-primary,
+  .sdc-admin-btn-secondary {
+    width: 100%;
+  }
+  
+  .sdc-admin-list-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .sdc-admin-testimonials-form-section {
+    padding: 20px;
+  }
+  
+  .sdc-admin-action-buttons {
+    flex-direction: column;
+  }
+  
+  .sdc-admin-edit-btn,
+  .sdc-admin-delete-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

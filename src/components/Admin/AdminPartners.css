@@ -1,0 +1,406 @@
+/* src/components/Admin/AdminPartners.css */
+.sdc-admin-partners {
+  padding: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Header */
+.sdc-admin-partners-header {
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e1e5e9;
+}
+
+.sdc-admin-partners-title {
+  color: #1a0c31;
+  font-size: 32px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sdc-admin-partners-subtitle {
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Partner Preview */
+.sdc-partner-preview {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 2px dashed #e1e5e9;
+}
+
+.sdc-partner-preview h3 {
+  color: #2d1b69;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sdc-partner-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.sdc-partner-preview-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e1e5e9;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sdc-partner-preview-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  border-color: #e2e8f0;
+}
+
+.sdc-partner-preview-image {
+  width: 180px;
+  height: 100px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sdc-partner-preview-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.sdc-partner-preview-card:hover .sdc-partner-preview-image img {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.sdc-partner-preview-content {
+  text-align: center;
+}
+
+.sdc-partner-preview-type {
+  background: #e8f4ff;
+  color: #2d1b69;
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.sdc-partner-preview-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.sdc-partner-preview-description {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.sdc-partner-preview-link {
+  color: #2d1b69;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* Partners Table Specific Styles */
+.sdc-admin-partners-table-container {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #e1e5e9;
+}
+
+.sdc-admin-partners-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.sdc-admin-partners-table thead {
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+}
+
+.sdc-admin-partners-table th {
+  color: white;
+  font-weight: 600;
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 15px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sdc-admin-partners-table th:last-child {
+  border-right: none;
+}
+
+.sdc-admin-partners-table tbody tr {
+  border-bottom: 1px solid #e1e5e9;
+  transition: background 0.3s;
+}
+
+.sdc-admin-partners-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.sdc-admin-partners-table tbody tr.inactive {
+  background: #f5f5f5;
+  opacity: 0.8;
+}
+
+.sdc-admin-partners-table tbody tr.inactive:hover {
+  background: #eeeeee;
+}
+
+.sdc-admin-partners-table td {
+  padding: 15px 20px;
+  vertical-align: middle;
+}
+
+/* Logo Cell */
+.sdc-admin-logo-cell {
+  text-align: center;
+}
+
+.sdc-admin-partner-logo {
+  width: 100px;
+  height: 60px;
+  object-fit: contain;
+  background: white;
+  padding: 5px;
+  border-radius: 6px;
+  border: 2px solid #e1e5e9;
+}
+
+.sdc-admin-no-logo {
+  width: 100px;
+  height: 60px;
+  background: #f5f7fb;
+  border: 2px dashed #e1e5e9;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 12px;
+}
+
+.sdc-admin-no-logo svg {
+  font-size: 20px;
+  margin-bottom: 5px;
+  color: #999;
+}
+
+/* Info Cell */
+.sdc-admin-info-cell {
+  min-width: 250px;
+}
+
+.sdc-admin-partner-name {
+  margin-bottom: 5px;
+}
+
+.sdc-admin-partner-name strong {
+  color: #1a0c31;
+  font-size: 16px;
+}
+
+.sdc-admin-partner-desc {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.4;
+  display: block;
+  margin-bottom: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sdc-admin-date {
+  color: #888 !important;
+  font-size: 12px !important;
+}
+
+/* Type Cell */
+.sdc-admin-type-cell {
+  min-width: 120px;
+}
+
+.sdc-admin-type-tag {
+  background: #e8f4ff;
+  color: #2d1b69;
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Website Cell */
+.sdc-admin-website-cell {
+  min-width: 100px;
+}
+
+.sdc-admin-website-link {
+  color: #2d1b69;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s;
+}
+
+.sdc-admin-website-link:hover {
+  color: #f59e0b;
+}
+
+.sdc-admin-no-website {
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Status Cell */
+.sdc-admin-status-cell {
+  text-align: center;
+}
+
+.sdc-admin-status-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s;
+  min-width: 100px;
+}
+
+.sdc-admin-status-btn.active {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.sdc-admin-status-btn.inactive {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.sdc-admin-status-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Actions Cell */
+.sdc-admin-actions-cell {
+  min-width: 150px;
+}
+
+.sdc-admin-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sdc-admin-edit-btn,
+.sdc-admin-delete-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  justify-content: center;
+}
+
+.sdc-admin-edit-btn {
+  background: #e8f4ff;
+  color: #2d1b69;
+  border: 2px solid #b8d4ff;
+}
+
+.sdc-admin-edit-btn:hover {
+  background: #d4e7ff;
+  border-color: #2d1b69;
+}
+
+.sdc-admin-delete-btn {
+  background: #ffebee;
+  color: #c62828;
+  border: 2px solid #ffcdd2;
+}
+
+.sdc-admin-delete-btn:hover {
+  background: #ffcdd2;
+  border-color: #c62828;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .sdc-admin-partners-table {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sdc-admin-partners {
+    padding: 20px;
+  }
+  
+  .sdc-admin-partners-title {
+    font-size: 24px;
+  }
+  
+  .sdc-admin-action-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .sdc-admin-edit-btn,
+  .sdc-admin-delete-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}

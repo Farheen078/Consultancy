@@ -1,0 +1,714 @@
+/* --------------------------- */
+/* IMPORT GOOGLE FONT - POPPINS */
+/* --------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --------------------------- */
+/* VARIABLES - COLORS & SHADOWS */
+/* --------------------------- */
+:root {
+  --primary-purple: #1a0c31;
+  --primary-dark: #6d28d9;
+  --accent-yellow: #fbbf24;
+  --accent-dark: #f59e0b;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+  --background: #ffffff;
+  --background-light: #f8fafc;
+  --background-purple: #f5f3ff;
+  --border: #e2e8f0;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --------------------------- */
+/* APPLY FONT TO EVERYTHING */
+/* --------------------------- */
+* {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* Add this to src/components/Navbar/Navbar.css */
+/* Login Button Styles */
+.login-nav-btn {
+  background:var(--primary-purple);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  margin-left: 10px;
+}
+
+.login-nav-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* Mobile Login Button */
+.nav-login-btn {
+  width: 100%;
+  padding: 15px 20px;
+  background:var(--primary-purple);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+  transition: all 0.3s ease;
+}
+
+.nav-login-btn:hover {
+  background:var(--primary-dark);
+}
+
+/* --------------------------- */
+/* NAVBAR WRAPPER */
+/* --------------------------- */
+.navbar-wrapper {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+/* --------------------------- */
+/* TOP BAR STYLES - RESPONSIVE */
+/* --------------------------- */
+.topbar {
+  background: var(--primary-purple);
+  color: white;
+  padding: 0.5rem 0;
+}
+
+.topbar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar-left {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.85rem;
+  margin:-115px;
+}
+
+.topbar-left span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-right {
+  display: flex;
+  gap: 1rem;
+  margin-right:-100px;
+}
+
+.social-icon {
+  color: white;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.social-icon:hover {
+  color: var(--accent-yellow);
+  transform: scale(1.1);
+}
+
+/* --------------------------- */
+/* MAIN NAVBAR CONTAINER */
+/* --------------------------- */
+.navbar-container {
+  background: var(--background);
+  border-bottom: 3px solid var(--accent-yellow);
+ 
+  
+}
+
+.nav-content {
+  max-width: 1200px;
+  margin-left:70px;
+  padding: 5px;      /* side margin reduced */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  
+}
+
+/* --------------------------- */
+/* LOGO SECTION */
+/* --------------------------- */
+.logo-section {
+  display: flex;
+  align-items: center;
+  
+}
+
+.main-logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  
+}
+
+/* --------------------------- */
+/* DESKTOP MENU */
+/* --------------------------- */
+.menu-desktop {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  list-style: none;
+ margin-left:260px;
+  padding: 0;
+}
+
+.menu-desktop li {
+  position: relative;
+}
+
+.menu-desktop a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  display: block;
+}
+
+.menu-desktop a:hover {
+  background: var(--background-purple);
+  color: var(--primary-purple);
+}
+
+/* --------------------------- */
+/* DROPDOWN STYLES */
+/* --------------------------- */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: white;
+  min-width: 200px;
+  box-shadow: var(--shadow-lg);
+  border-radius: 8px;
+  z-index: 1000;
+  padding: 0.5rem 0;
+  top: 100%;
+  left: 0;
+  border-top: 3px solid var(--accent-yellow);
+  list-style: none;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+.dropdown-menu li {
+  width: 100%;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 0;
+}
+
+.dropdown-menu a:hover {
+  background: var(--background-purple);
+  color: var(--primary-purple);
+  padding-left: 1.5rem;
+}
+
+/* --------------------------- */
+/* CONTACT BUTTON */
+/* --------------------------- */
+.contact-btn {
+  background: var(--accent-yellow);
+  color: var(--text-dark);
+  margin-left: 0.5rem;
+  font-weight: 600;
+  padding: 0.7rem 1.5rem;
+}
+
+.contact-btn:hover {
+  background: var(--accent-dark);
+  color: var(--text-dark);
+}
+
+/* --------------------------- */
+/* MOBILE MENU BUTTON - ALWAYS BARS */
+/* --------------------------- */
+.mobile-btn {
+  display: none;
+  background: var(--primary-purple);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: white;
+  padding: 0.6rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.mobile-btn:hover {
+  background: var(--primary-purple);
+  transform: scale(1.05);
+}
+
+/* --------------------------- */
+/* MOBILE MENU */
+/* --------------------------- */
+.menu-mobile {
+  display: none;
+  flex-direction: column;
+  background: white;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  border-top: 3px solid var(--accent-yellow);
+}
+
+.menu-mobile.open {
+  display: flex;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.menu-mobile a {
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.menu-mobile a:hover {
+  background: var(--background-purple);
+  color: var(--primary-purple);
+  padding-left: 2rem;
+}
+
+/* --------------------------- */
+/* MOBILE DROPDOWN - FIXED */
+/* --------------------------- */
+.mobile-dropdown {
+  width: 100%;
+}
+
+.mobile-dropdown-btn {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: none;
+  background: none;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-dropdown-btn:hover {
+  background: var(--background-purple);
+  color: var(--primary-purple);
+  padding-left: 2rem;
+}
+
+.dropdown-arrow {
+  transition: transform 0.3s ease;
+}
+
+.mobile-dropdown.active .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.mobile-dropdown-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: var(--background-light);
+}
+
+.mobile-dropdown.active .mobile-dropdown-content {
+  max-height: 500px;
+}
+
+.mobile-dropdown-content a {
+  padding: 0.8rem 1.5rem 0.8rem 2.5rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  background: var(--background-light);
+  border-bottom: 1px solid var(--border);
+  display: block;
+}
+
+.mobile-dropdown-content a:hover {
+  background: var(--background-purple);
+  padding-left: 3rem;
+}
+
+/* Contact mobile specific */
+.contact-mobile {
+  background: var(--accent-yellow);
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.contact-mobile:hover {
+  background: var(--accent-dark);
+  color: var(--text-dark);
+}
+
+/* --------------------------- */
+/* ANIMATION */
+/* --------------------------- */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(-5px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------- */
+/* RESPONSIVE DESIGN */
+/* --------------------------- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .topbar{
+    display:none;
+  }
+  .topbar-content {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    text-align: center;
+  }
+  
+  .topbar-left {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .topbar-left span {
+    justify-content: center;
+  }
+  
+  .nav-content {
+    padding: 0.8rem 1rem;
+  }
+  
+  .menu-desktop {
+    display: none;
+  }
+  
+  .mobile-btn {
+    display: block;
+  }
+  
+  .main-logo {
+    height: 50px;
+    margin-left:-85px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .topbar{
+    display:none;
+
+  }
+  
+  .nav-content {
+    padding: 0.7rem 0.5rem;
+  }
+  
+  
+  
+  .main-logo {
+    height: 45px;
+  }
+  
+  /* MOBILE MENU - SLIDE OUT FROM LEFT */
+.menu-mobile {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  position: fixed;  /* change from absolute to fixed */
+  top: 120px;
+  left: -300px; /* start hidden off-screen */
+  width: 280px; /* width of drawer */
+  height: calc(100vh - 120px); /* full height */
+  box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+  transition: left 0.3s ease; /* smooth slide */
+  z-index: 2000;
+  padding-top: 0; /* same as navbar padding */
+  border-right: 3px solid var(--accent-yellow);
+  overflow-y: auto;
+}
+
+.menu-mobile.open {
+  left: 0; /* slide in */
+}
+
+.menu-mobile a {
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.menu-mobile a:hover {
+  background: var(--background-purple);
+  color: var(--primary-purple);
+  padding-left: 2rem;
+}
+
+/* Mobile dropdown remains same, works with slide-out */
+.mobile-dropdown-content a {
+  padding-left: 2.5rem;
+}
+
+/* Optional overlay for outside click */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.2);
+  z-index: 1500;
+  display: none;
+  transition: opacity 0.3s ease;
+}
+
+.menu-overlay.show {
+  display: block;
+}
+
+}
+
+
+/* BODY & SCROLL */
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body { 
+  padding-top: 0px;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+.content {
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .topbar{
+    display:none;
+  }
+  .topbar-content {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    text-align: center;
+  }
+  
+  .topbar-left {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .topbar-left span {
+    justify-content: center;
+  }
+  
+  .nav-content {
+    padding: 0.8rem 1rem;
+  }
+  
+  .menu-desktop {
+    display: none;
+  }
+  
+  .mobile-btn {
+    display: block;
+  }
+  
+  .main-logo {
+    height: 50px;
+    margin-left:-85px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .topbar{
+    display:none;
+
+  }
+  
+  .nav-content {
+    padding: 0.7rem 0.5rem;
+  }
+  
+  
+  
+  .main-logo {
+    height: 45px;
+    margin-left:-70px;
+  }
+  
+  /* MOBILE MENU - SLIDE OUT FROM LEFT */
+.menu-mobile {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  position: fixed;  /* change from absolute to fixed */
+  top: 120px;
+  left: -300px; /* start hidden off-screen */
+  width: 280px; /* width of drawer */
+  height: calc(100vh - 120px); /* full height */
+  box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+  transition: left 0.3s ease; /* smooth slide */
+  z-index: 2000;
+  padding-top: 0; /* same as navbar padding */
+  border-right: 3px solid var(--accent-yellow);
+  overflow-y: auto;
+}
+
+.menu-mobile.open {
+  left: 0; /* slide in */
+}
+
+.menu-mobile a {
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.menu-mobile a:hover {
+  background: var(--background-purple);
+  color: var(--primary-purple);
+  padding-left: 2rem;
+}
+
+/* Mobile dropdown remains same, works with slide-out */
+.mobile-dropdown-content a {
+  padding-left: 2.5rem;
+}
+
+/* Optional overlay for outside click */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.2);
+  z-index: 1500;
+  display: none;
+  transition: opacity 0.3s ease;
+}
+
+.menu-overlay.show {
+  display: block;
+}
+
+}
+
+
+/* BODY & SCROLL */
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body { 
+  padding-top: 0px;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+.content {
+  padding: 2rem;
+  text-align: center;
+}
+@media (max-width:480px) {
+
+  .menu-mobile {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    position: fixed;
+    top: 70px; 
+    left: -300px;
+    width: 280px;
+    height: 405px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+    transition: left 0.3s ease;
+    z-index: 2000;
+    overflow-y: auto;
+    border-right: 3px solid var(--accent-yellow);
+  }
+
+  .menu-mobile.open {
+    left: 0;
+  }
+}

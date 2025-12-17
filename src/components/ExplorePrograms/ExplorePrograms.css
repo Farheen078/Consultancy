@@ -1,0 +1,178 @@
+/* -------------------------
+MAIN WRAPPER
+-------------------------- */
+.study-wrapper {
+  width: 100%;
+  padding: 60px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* -------------------------
+BACKGROUND IMAGE
+-------------------------- */
+.bg-landmarks {
+  position: absolute;
+  top: 125px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 460px;
+  background: url("https://img.freepik.com/free-photo/travel-concept-with-worldwide-landmarks_23-2149153263.jpg")
+    no-repeat center bottom;
+  background-size: cover;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* -------------------------
+TITLE
+-------------------------- */
+.study-title {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto 20px;
+  padding-left: 10px;
+  font-size: 28px;
+  font-weight: 500;
+  z-index: 3;
+  position: relative;
+}
+
+.study-title span {
+  color: #ffb908;
+}
+
+/* -------------------------
+CARD CONTAINER
+-------------------------- */
+.study-container {
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  gap: 25px;
+  padding: 0 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  z-index: 3;
+  position: relative;
+}
+
+.study-container::-webkit-scrollbar {
+  height: 0;
+}
+
+/* -------------------------
+CARDS
+-------------------------- */
+.study-card {
+  min-width: 260px;
+  width: 260px;
+  height: 420px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 2px 20px 40px rgba(0,0,0,0.08);
+  flex-shrink: 0;
+}
+
+.flag-wrapper {
+  width: 100%;
+  height: 170px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.flag-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.study-container h4 {
+  margin: 15px 0 8px;
+  font-size: 16px;
+}
+
+.study-container p {
+  font-size: 14px;
+  margin-bottom: 25px;
+  line-height: 1.4;
+}
+
+.learn-btn {
+  color: #e54d1b;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* -------------------------
+RESPONSIVE FIXES
+-------------------------- */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .bg-landmarks {
+    height: 380px;
+    background-size: contain;
+  }
+
+  .study-title {
+    font-size: 24px;
+    padding-left: 0;
+  }
+
+  .study-card {
+    min-width: 240px;
+    height: 400px;
+  }
+
+  .flag-wrapper {
+    height: 150px;
+  }
+}
+
+/* Large mobile */
+@media (max-width: 600px) {
+  .study-wrapper {
+    padding: 50px 10px;
+  }
+
+  .bg-landmarks {
+    height: 330px;
+    background-size: 95%;
+    opacity: 0.1;
+  }
+
+  .study-card {
+    min-width: 230px;
+    height: 380px;
+  }
+
+  .flag-wrapper {
+    height: 140px;
+  }
+
+  .study-title {
+    font-size: 22px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 420px) {
+  .study-card {
+    min-width: 210px;
+    height: 360px;
+    padding: 14px;
+  }
+
+  .flag-wrapper {
+    height: 130px;
+  }
+
+  .study-title {
+    font-size: 20px;
+  }
+}

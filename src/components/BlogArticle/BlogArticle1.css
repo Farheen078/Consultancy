@@ -1,0 +1,673 @@
+/* BlogArticle1.css - RESPONSIVE VERSION */
+
+.blog-article1-page {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.blog-article1-hero {
+  position: relative;
+  height: 300px;
+  background: linear-gradient(rgba(30, 40, 60, 0.9), rgba(20, 30, 50, 0.9)),
+    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  margin-top: 30px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  width: 100%;
+}
+
+.blog-article1-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(41, 128, 185, 0.3), rgba(142, 68, 173, 0.3));
+}
+
+.blog-article1-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.blog-article1-title {
+  font-size: 34px;
+  font-weight: 700;
+  margin-top: 50px;
+  margin-bottom: 0px;
+  color: white;
+  line-height: 1.3;
+  padding: 0 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.article1-meta {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  flex-wrap: wrap;
+}
+
+.article1-date, .article1-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.blog-article1-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.blog-article1-breadcrumb-link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.blog-article1-breadcrumb-link:hover {
+  color: white;
+}
+
+.blog-article1-breadcrumb-divider {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.blog-article1-breadcrumb-current {
+  color: #ff9900;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ARTICLE CONTAINER */
+.blog-article1-container {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ARTICLE WRAPPER */
+.article1-wrapper {
+  background: white;
+  border-radius: 12px;
+  padding: 35px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* BLOG ARTICLE IMAGE */
+.blog-article1-image {
+  width: 100%;
+  max-height: 480px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 35px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.blog-article1-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.blog-article1-image:hover img {
+  transform: scale(1.02);
+}
+
+.image1-caption {
+  text-align: center;
+  font-style: italic;
+  color: #666;
+  margin-top: 10px;
+  font-size: 14px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 0 0 10px 10px;
+  border-top: 2px solid #f0f0f0;
+}
+
+/* ARTICLE CONTENT */
+.article1-content {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #444;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ARTICLE BODY STYLES */
+.article1-body h2 {
+  font-size: 28px;
+  color: #2c3e50;
+  margin: 30px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f0f0f0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.article1-body h3 {
+  font-size: 24px;
+  color: #2c3e50;
+  margin: 25px 0 15px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.article1-body h4 {
+  font-size: 20px;
+  color: #2c3e50;
+  margin: 20px 0 12px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.article1-body p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.article1-body strong {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.article1-body em {
+  font-style: italic;
+  color: #666;
+}
+
+/* LISTS */
+.article1-body ul, .article1-body ol {
+  margin-bottom: 20px;
+  padding-left: 20px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.article1-body li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.article1-body ul li::before {
+  content: "•";
+  color: #3498db;
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+.article1-body ol {
+  counter-reset: item;
+}
+
+.article1-body ol li {
+  counter-increment: item;
+}
+
+.article1-body ol li::before {
+  content: counter(item) ". ";
+  color: #3498db;
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+/* TABLES - WIDER ON DESKTOP ONLY BUT STAY IN CONTAINER */
+.article1-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* For desktop: make tables use full container width */
+@media (min-width: 1025px) {
+  .article1-body table {
+    width: 100%;
+    min-width: 100%; /* Use full container width */
+    table-layout: fixed; /* Distribute width evenly */
+  }
+  
+  .article1-body th,
+  .article1-body td {
+    padding: 16px 20px; /* More padding on desktop */
+    font-size: 15px;
+  }
+}
+
+/* For mobile: keep normal width with scrolling */
+@media (max-width: 1024px) {
+  .article1-body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.article1-body thead {
+  background: linear-gradient(135deg, #0d47a1, #1976d2);
+  color: white;
+}
+
+.article1-body th {
+  padding: 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.article1-body td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.article1-body tbody tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+/* COUNTRY HIGHLIGHTS */
+.article1-body h3 + p em {
+  display: inline-block;
+  background: #e3f2fd;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border-left: 4px solid #0d47a1;
+  margin: 12px 0;
+  font-style: normal;
+  font-weight: 600;
+  color: #0d47a1;
+  font-size: 15px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* FAQ SECTION */
+.faq1-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border-radius: 10px;
+  padding: 30px;
+  margin-top: 40px;
+  border: 2px solid #e3f2fd;
+  box-shadow: 0 6px 20px rgba(13, 71, 161, 0.08);
+  box-sizing: border-box;
+}
+
+.faq1-section h3 {
+  color: #0d47a1;
+  margin-bottom: 25px;
+  font-size: 24px;
+  text-align: center;
+  position: relative;
+  padding-bottom: 12px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.faq1-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #0d47a1, #42a5f5);
+  border-radius: 2px;
+}
+
+.faq1-item {
+  margin-bottom: 25px;
+  padding-bottom: 25px;
+  border-bottom: 2px dashed #e0e0e0;
+  transition: all 0.3s;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.faq1-item:hover {
+  transform: translateX(8px);
+  border-bottom-color: #42a5f5;
+}
+
+.faq1-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.faq1-item h4 {
+  color: #1976d2;
+  margin-bottom: 12px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.faq1-item h4::before {
+  content: "Q.";
+  color: #0d47a1;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.faq1-item p {
+  margin: 0;
+  color: #424242;
+  padding-left: 25px;
+  position: relative;
+  font-size: 15px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.faq1-item p::before {
+  content: "A.";
+  color: #42a5f5;
+  font-weight: 700;
+  position: absolute;
+  left: 0;
+}
+
+/* CONCLUSION BOX */
+.article1-body h2 + p {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #0d47a1;
+  margin: 20px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* ============================
+   RESPONSIVE DESIGN
+============================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .blog-article1-hero {
+    height: 300px;
+  }
+  
+  .blog-article1-title {
+    font-size: 32px;
+    margin-top: 40px;
+    padding: 0 10px;
+  }
+  
+  .article1-wrapper {
+    padding: 30px 25px;
+  }
+}
+
+/* Mobile Large */
+@media (max-width: 768px) {
+  .blog-article1-hero {
+    height: 260px;
+    margin-top: 80px;
+  }
+  
+  .blog-article1-title {
+    font-size: 28px;
+    margin-top: 30px;
+    padding: 0 10px;
+  }
+  
+  .article1-meta {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .blog-article1-container {
+    width: 100%;
+    padding: 0 15px;
+  }
+  
+  .article1-wrapper {
+    padding: 25px 20px;
+  }
+  
+  .blog-article1-image {
+    max-height: 300px;
+    margin-bottom: 25px;
+  }
+  
+  .article1-body h2 {
+    font-size: 24px;
+  }
+  
+  .article1-body h3 {
+    font-size: 21px;
+  }
+  
+  .article1-body h4 {
+    font-size: 18px;
+  }
+  
+  .article1-content {
+    font-size: 15px;
+  }
+  
+  .faq1-section {
+    padding: 25px 20px;
+  }
+  
+  .faq1-section h3 {
+    font-size: 22px;
+  }
+  
+  .article1-body th,
+  .article1-body td {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+/* Mobile Medium */
+@media (max-width: 600px) {
+  .blog-article1-hero {
+    height: 230px;
+  }
+  
+  .blog-article1-title {
+    font-size: 24px;
+    margin-top: 20px;
+    padding: 0 8px;
+  }
+  
+  .blog-article1-breadcrumb {
+    font-size: 14px;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  
+  .article1-wrapper {
+    padding: 22px 18px;
+  }
+  
+  .blog-article1-image {
+    max-height: 220px;
+    margin-bottom: 20px;
+  }
+  
+  .image1-caption {
+    font-size: 13px;
+    padding: 8px;
+  }
+  
+  .article1-body h2 {
+    font-size: 22px;
+  }
+  
+  .article1-body h3 {
+    font-size: 19px;
+  }
+  
+  .article1-body h4 {
+    font-size: 17px;
+  }
+  
+  .faq1-section {
+    padding: 20px;
+  }
+  
+  .faq1-section h3 {
+    font-size: 20px;
+  }
+  
+  .faq1-item h4 {
+    font-size: 17px;
+  }
+}
+
+/* Mobile Small */
+@media (max-width: 480px) {
+   .blog-article1-hero {
+    height: 250px;
+    padding: 60px 10px;
+    margin-top: 60px;
+  }
+  
+  .blog-article1-title {
+    font-size: 22px;
+    margin-top: 15px;
+    padding: 0 5px;
+  }
+  
+  .article1-meta {
+    font-size: 13px;
+    gap: 8px;
+  }
+  
+  .blog-article1-container {
+    padding: 0 10px;
+  }
+  
+  .article1-wrapper {
+    padding: 20px 15px;
+  }
+  
+  .blog-article1-image {
+    max-height: 180px;
+  }
+  
+  .article1-content {
+    font-size: 14px;
+  }
+  
+  .article1-body ul,
+  .article1-body ol {
+    padding-left: 18px;
+  }
+  
+  .article1-body h2 {
+    font-size: 20px;
+  }
+  
+  .article1-body h3 {
+    font-size: 18px;
+  }
+  
+  .faq1-section h3 {
+    font-size: 18px;
+  }
+  
+  .faq1-item h4 {
+    font-size: 16px;
+  }
+  
+  .article1-body th,
+  .article1-body td {
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+
+/* Mobile Extra Small */
+@media (max-width: 360px) {
+  .blog-article1-hero {
+    height: 180px;
+  }
+  
+  .blog-article1-title {
+    font-size: 20px;
+    padding: 0 5px;
+  }
+  
+  .blog-article1-breadcrumb {
+    font-size: 13px;
+    gap: 6px;
+    padding: 0 8px;
+  }
+  
+  .article1-wrapper {
+    padding: 18px 12px;
+  }
+  
+  .blog-article1-image {
+    max-height: 150px;
+  }
+  
+  .article1-body h2 {
+    font-size: 18px;
+  }
+  
+  .article1-body h3 {
+    font-size: 16px;
+  }
+  
+  .faq1-section {
+    padding: 18px 15px;
+  }
+}

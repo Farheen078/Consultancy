@@ -1,38 +1,78 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
 .App {
+  min-height: 100vh;
+}
+
+.content {
+  margin-top: 80px;
+  padding: 2rem;
   text-align: center;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Global Mobile Fixes */
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+.App {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* Navbar specific fixes */
+
+
+/* Mobile menu fix */
+@media (max-width: 480px) {
+  .menu-mobile {
+    width: 100%;
+    left: -100%;
+  }
+  
+  .menu-mobile.open {
+    left: 0;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Prevent horizontal scroll on all sections */
+/* Instead of this: */
+.feature-section,
+.offer-section,
+.track-section,
+.services,
+.testimonials-section,
+.study-wrapper,
+.callback-wrapper, /* REMOVE THIS */
+.news-wrapper,
+.footer-wrapper {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Do this: */
+.feature-section,
+.offer-section,
+.track-section,
+.services,
+.testimonials-section,
+.study-wrapper,
+/* .callback-wrapper, */ /* REMOVED */
+.news-wrapper,
+.footer-wrapper {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
 }

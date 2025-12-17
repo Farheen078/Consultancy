@@ -1,0 +1,157 @@
+/* src/components/Home/CallbackSection.css */
+
+/* Main wrapper - FIXED FOR NAVBAR OVERLAP */
+.callback-wrapper {
+  width: 88%;
+  max-width: 1900px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 120px auto 50px; /* Increased top margin for fixed navbar */
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fdfdfd;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1; /* Below navbar and login modal */
+}
+
+/* IMAGE */
+.callback-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin-left: 1px;
+}
+
+/* FORM BOX */
+.callback-form-box {
+  padding: 40px 35px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-right: 20px;
+}
+
+.callback-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.callback-sub {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+/* FORM */
+.callback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.callback-form input,
+.callback-form textarea {
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #d1d5db;
+  background: #f8fafc;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: 0.25s ease;
+}
+
+.callback-form input:focus,
+.callback-form textarea:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.callback-form textarea {
+  height: 90px;
+  resize: vertical;
+}
+
+/* BUTTON */
+.callback-form button {
+  padding: 14px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.callback-form button:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+
+.callback-form button:active {
+  transform: translateY(0);
+}
+
+/* RESPONSIVE - FIXED MARGINS */
+@media (max-width: 1024px) {
+  .callback-wrapper {
+    margin-top: 110px; /* Adjust for smaller screens */
+  }
+}
+
+@media (max-width: 900px) {
+  .callback-wrapper {
+    grid-template-columns: 1fr;
+    margin: 100px auto 30px;
+    width: 85%;
+  }
+
+  .callback-image {
+    height: 230px;
+  }
+  
+  .callback-image img {
+    margin-left: 0; /* Remove left margin on mobile */
+  }
+  
+  .callback-form-box {
+    margin-right: 0; /* Remove right margin on mobile */
+  }
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .callback-wrapper {
+    margin-top: 90px;
+    width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  .callback-wrapper {
+    margin-top: 80px;
+    width: calc(100% - 30px);
+  }
+  
+  .callback-form-box {
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .callback-wrapper {
+    margin-top: 70px;
+    width: calc(100% - 20px);
+  }
+  
+  .callback-form-box {
+    padding: 30px 25px;
+  }
+}
