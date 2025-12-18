@@ -633,7 +633,7 @@ export default function AdminTestimonials() {
                       <div className="sdc-admin-action-buttons">
                         <button
                           onClick={() => handleEdit(testimonial)}
-                          className="sdc-admin-edit-btn"
+                          className="sdc-admintestimonial-edit-btn"
                           title="Edit"
                         >
                           <FaEdit /> Edit
@@ -641,7 +641,7 @@ export default function AdminTestimonials() {
                         
                         <button
                           onClick={() => handleDelete(testimonial.id, testimonial.name)}
-                          className="sdc-admin-delete-btn"
+                          className="sdc-admintestimonial-delete-btn"
                           title="Delete"
                         >
                           <FaTrash /> Delete

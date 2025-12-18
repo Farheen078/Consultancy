@@ -1026,8 +1026,8 @@
   gap: 8px;
 }
 
-.sdc-admin-edit-btn,
-.sdc-admin-delete-btn {
+.sdc-adminservice-edit-btn,
+.sdc-adminservice-delete-btn {
   padding: 8px 12px;
   border-radius: 6px;
   font-size: 14px;
@@ -1041,24 +1041,24 @@
   justify-content: center;
 }
 
-.sdc-admin-edit-btn {
+.sdc-adminservice-edit-btn {
   background: #e8f4ff;
   color: #2d1b69;
   border: 2px solid #b8d4ff;
 }
 
-.sdc-admin-edit-btn:hover {
+.sdc-adminservice-edit-btn:hover {
   background: #d4e7ff;
   border-color: #2d1b69;
 }
 
-.sdc-admin-delete-btn {
+.sdc-adminservice-delete-btn {
   background: #ffebee;
   color: #c62828;
   border: 2px solid #ffcdd2;
 }
 
-.sdc-admin-delete-btn:hover {
+.sdc-adminservice-delete-btn:hover {
   background: #ffcdd2;
   border-color: #c62828;
 }

@@ -786,7 +786,7 @@ export default function AdminPartners() {
                       <div className="sdc-admin-action-buttons">
                         <button
                           onClick={() => handleEdit(partner)}
-                          className="sdc-admin-edit-btn"
+                          className="sdc-adminpartner-edit-btn"
                           title="Edit"
                         >
                           <FaEdit /> Edit
@@ -794,7 +794,7 @@ export default function AdminPartners() {
                         
                         <button
                           onClick={() => handleDelete(partner.id, partner.title)}
-                          className="sdc-admin-delete-btn"
+                          className="sdc-adminpartner-delete-btn"
                           title="Delete"
                         >
                           <FaTrash /> Delete

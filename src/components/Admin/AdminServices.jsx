@@ -1292,7 +1292,7 @@ export default function AdminServices() {
                       <div className="sdc-admin-action-buttons">
                         <button
                           onClick={() => handleEdit(service)}
-                          className="sdc-admin-edit-btn"
+                          className="sdc-adminservice-edit-btn"
                           title="Edit"
                         >
                           <FaEdit /> Edit
@@ -1300,7 +1300,7 @@ export default function AdminServices() {
                         
                         <button
                           onClick={() => handleDelete(service.id, service.title)}
-                          className="sdc-admin-delete-btn"
+                          className="sdc-adminservice-delete-btn"
                           title="Delete"
                         >
                           <FaTrash /> Delete

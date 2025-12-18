@@ -1669,7 +1669,7 @@ export default function AdminCountries() {
                       <div className="sdc-admin-action-buttons">
                         <button
                           onClick={() => handleEdit(country)}
-                          className="sdc-admin-edit-btn"
+                          className="sdc-admincoun-edit-btn"
                           title="Edit"
                         >
                           <FaEdit /> Edit
@@ -1677,7 +1677,7 @@ export default function AdminCountries() {
                         
                         <button
                           onClick={() => handleDelete(country.id, country.name)}
-                          className="sdc-admin-delete-btn"
+                          className="sdc-admincoun-delete-btn"
                           title="Delete"
                         >
                           <FaTrash /> Delete

@@ -1,0 +1,468 @@
+/* src/components/Admin/AdminAddUser.css */
+.sdc-admin-add-user-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.sdc-admin-add-user-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.sdc-admin-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 30px;
+  text-decoration: none;
+}
+
+.sdc-admin-back-btn:hover {
+  background: linear-gradient(135deg, #2d1b69 0%, #3a2593 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(26, 12, 49, 0.3);
+}
+
+.sdc-admin-add-user-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a0c31;
+  margin: 0 0 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.sdc-admin-add-user-subtitle {
+  color: #666;
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Card Styling */
+.sdc-admin-add-user-card {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+}
+
+/* Form Styling */
+.sdc-admin-add-user-form {
+  margin-bottom: 40px;
+}
+
+.sdc-admin-form-group {
+  margin-bottom: 30px;
+}
+
+.sdc-admin-form-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #1a0c31;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.required {
+  color: #e53e3e;
+  font-weight: bold;
+}
+
+.sdc-admin-form-input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid #e1e5e9;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.3s;
+  background: #f8f9fa;
+}
+
+.sdc-admin-form-input:focus {
+  outline: none;
+  border-color: #2d1b69;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(45, 27, 105, 0.1);
+}
+
+.sdc-admin-form-input:disabled {
+  background: #f1f1f1;
+  cursor: not-allowed;
+}
+
+.sdc-admin-form-help {
+  font-size: 13px;
+  color: #666;
+  margin: 8px 0 0 0;
+  display: block;
+}
+
+/* Messages */
+.sdc-admin-error-message {
+  background: #fee;
+  border: 1px solid #f99;
+  border-radius: 8px;
+  padding: 15px 20px;
+  color: #c00;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sdc-admin-error-message span {
+  font-size: 20px;
+}
+
+/* Submit Button */
+.sdc-admin-form-actions {
+  text-align: center;
+}
+
+.sdc-admin-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 40px;
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-width: 250px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sdc-admin-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2d1b69 0%, #3a2593 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(45, 27, 105, 0.3);
+}
+
+.sdc-admin-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.sdc-admin-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Information Box */
+.sdc-admin-info-box {
+  background: linear-gradient(135deg, #f0f2ff 0%, #f8f9fa 100%);
+  border-radius: 12px;
+  padding: 25px;
+  border: 1px solid #d1d5e9;
+}
+
+.sdc-admin-info-box h3 {
+  color: #1a0c31;
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sdc-admin-info-box p {
+  color: #555;
+  line-height: 1.6;
+  margin: 0 0 15px 0;
+}
+
+.sdc-admin-security-note {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 6px;
+  padding: 12px 15px;
+  color: #856404;
+  font-size: 14px;
+  margin-top: 20px !important;
+}
+
+/* SUCCESS PAGE STYLES */
+.sdc-admin-success-card {
+  background: white;
+  border-radius: 16px;
+  padding: 50px 40px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e1e5e9;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.sdc-admin-success-icon {
+  font-size: 80px;
+  margin-bottom: 30px;
+  color: #0a6b0a;
+  animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.sdc-admin-success-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1a0c31;
+  margin: 0 0 30px 0;
+}
+
+.sdc-admin-user-details {
+  background: linear-gradient(135deg, #f0f2ff 0%, #f8f9fa 100%);
+  border-radius: 12px;
+  padding: 25px;
+  margin: 30px 0;
+  text-align: left;
+  border: 1px solid #d1d5e9;
+}
+
+.sdc-admin-user-details h3 {
+  color: #1a0c31;
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  text-align: center;
+}
+
+.sdc-admin-detail-row {
+  padding: 15px 0;
+  border-bottom: 1px solid #e1e5e9;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sdc-admin-detail-row:last-child {
+  border-bottom: none;
+}
+
+.sdc-admin-detail-row strong {
+  min-width: 120px;
+  color: #1a0c31;
+}
+
+.sdc-admin-password-display {
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  flex: 1;
+  font-family: monospace;
+}
+
+.password-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.sdc-admin-copy-btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sdc-admin-copy-btn:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+}
+
+.sdc-admin-share-note {
+  background: #e8f7e8;
+  border: 1px solid #8dc78d;
+  border-radius: 6px;
+  padding: 12px 15px;
+  color: #0a6b0a;
+  font-size: 14px;
+  margin-top: 20px !important;
+  text-align: center;
+}
+
+.sdc-admin-next-steps {
+  text-align: left;
+  margin: 40px 0;
+}
+
+.sdc-admin-next-steps h3 {
+  color: #1a0c31;
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  text-align: center;
+}
+
+.sdc-admin-next-steps ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.sdc-admin-next-steps li {
+  padding: 10px 0;
+  color: #555;
+  font-size: 16px;
+}
+
+.sdc-admin-success-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.sdc-admin-continue-btn {
+  padding: 16px 40px;
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sdc-admin-continue-btn:hover {
+  background: linear-gradient(135deg, #2d1b69 0%, #3a2593 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(45, 27, 105, 0.3);
+}
+
+.sdc-admin-another-btn {
+  padding: 16px 40px;
+  background: white;
+  color: #1a0c31;
+  border: 2px solid #1a0c31;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sdc-admin-another-btn:hover {
+  background: #1a0c31;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(45, 27, 105, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sdc-admin-add-user-container {
+    padding: 15px;
+  }
+  
+  .sdc-admin-add-user-title {
+    font-size: 28px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .sdc-admin-add-user-card {
+    padding: 25px;
+  }
+  
+  .sdc-admin-submit-btn {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .sdc-admin-success-actions {
+    flex-direction: column;
+  }
+  
+  .sdc-admin-continue-btn,
+  .sdc-admin-another-btn {
+    width: 100%;
+  }
+  
+  .password-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .sdc-admin-copy-btn {
+    align-self: flex-start;
+  }
+  
+  .sdc-admin-detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .sdc-admin-detail-row strong {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .sdc-admin-add-user-title {
+    font-size: 24px;
+  }
+  
+  .sdc-admin-add-user-subtitle {
+    font-size: 16px;
+  }
+  
+  .sdc-admin-success-title {
+    font-size: 24px;
+  }
+  
+  .sdc-admin-user-details {
+    padding: 15px;
+  }
+}

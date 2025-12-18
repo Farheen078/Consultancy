@@ -1,5 +1,6 @@
 import React from "react";
 import "./Hero.css";
+import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 
 
@@ -18,11 +19,15 @@ export default function Hero() {
         </p>
 
         <div className="hero-btns">
-          <button className="btn-primary">
-            Book Free Counseling <FaArrowRight className="arrow-icon" />
-          </button>
-          <button className="btn-outline">Contact Us</button>
-        </div>
+  <Link to="/contact">
+    <button className="btn-primary">
+      Book Free Counseling <FaArrowRight className="arrow-icon" />
+    </button>
+  </Link>
+  <Link to="/contact">
+    <button className="btn-outline">Contact Us</button>
+  </Link>
+</div>
       </div>
 
     

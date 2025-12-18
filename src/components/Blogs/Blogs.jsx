@@ -48,7 +48,7 @@ export default function Blogs() {
   return (
     <div className="blogs-page">
 
-      {/* HERO BANNER (Like CareerCounseling) */}
+
       <section className="blogs-hero">
         <div className="blogs-hero-overlay"></div>
         <div className="blogs-hero-content">

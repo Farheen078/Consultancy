@@ -80,6 +80,65 @@
   overflow: hidden;
   padding: 0;
 }
+/* ✅ Add Admin User Button Styles - Placed in Header Right */
+.sdc-admin-add-user-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 30px;
+  background: linear-gradient(135deg, #1a0c31 0%, #2d1b69 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(26, 12, 49, 0.2);
+  min-width: 200px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.sdc-admin-add-user-btn:hover {
+  background: linear-gradient(135deg, #2d1b69 0%, #3a2593 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(26, 12, 49, 0.3);
+}
+
+.sdc-admin-add-user-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Responsive Design for the Button */
+@media (max-width: 992px) {
+  .sdc-admin-add-user-btn {
+    min-width: 180px;
+    padding: 14px 25px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sdc-admin-add-user-btn {
+    width: 100%;
+    margin-top: 15px;
+    min-width: auto;
+  }
+  
+  .sdc-admin-header-right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .sdc-admin-add-user-btn {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+}
 
 .sdc-admin-nav-section {
   flex: 1;

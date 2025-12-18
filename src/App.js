@@ -12,6 +12,7 @@ import AdminServices from './components/Admin/AdminServices';
 import AdminContact from './components/Admin/AdminContact';
 import AdminMessageMD from './components/Admin/AdminMessageMD';
 import Dashboard from './components/Admin/Dashboard';
+import AdminAddUser from './components/Admin/AdminAddUser';
 
 
 // Public Components
@@ -102,7 +103,7 @@ function App() {
              <Route path="testimonials" element={<AdminTestimonials />} />
               <Route path="contact" element={<AdminContact />} />
               <Route path="md" element={<AdminMessageMD />} />
-              <Route path="settings" element={<div>Settings - Coming Soon</div>} />
+              <Route path="add-user" element={<AdminAddUser />} />
               <Route index element={<Navigate to="dashboard" />} />
             </Route>
             

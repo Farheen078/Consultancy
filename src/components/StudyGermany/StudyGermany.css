@@ -80,13 +80,12 @@
 }
 
 .germany-flag-image {
-  width: 400px;
-  margin-left:80px;
-  height: 200px;
-  border-radius: 8px; /* CHANGED: Removed margin-left: 250px */
+  width: 500px;
+  height: 300px;
+  border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   border: 2px solid #e5e7eb;
-  object-fit: cover; /* Added for better image display */
+  margin-bottom: 20px;
 }
 
 .germany-header-text h2 {

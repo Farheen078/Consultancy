@@ -1,4 +1,4 @@
-// src/components/Admin/AdminDashboard.jsx - UPDATED VERSION
+// src/components/Admin/AdminDashboard.jsx - COMPLETE UPDATED VERSION
 import React, { useState, useEffect } from 'react';
 import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -6,7 +6,7 @@ import './AdminDashboardStyles.css';
 import { 
   FaGlobe, FaNewspaper, FaCogs, FaHandshake, 
   FaUserCircle, FaSignOutAlt, FaBars, FaTimes,
-  FaChartLine, FaUsers, FaPhone
+  FaChartLine, FaUsers, FaPhone, FaUserPlus
 } from 'react-icons/fa';
 
 export default function AdminDashboard() {
@@ -51,6 +51,10 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleAddUserClick = () => {
+    navigate('/admin/add-user');
+  };
+
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: <FaChartLine />, path: '/admin/dashboard' },
     { id: 'countries', label: 'Countries', icon: <FaGlobe />, path: '/admin/countries' },
@@ -61,14 +65,6 @@ export default function AdminDashboard() {
     { id: 'contact', label: 'Contact Info', icon: <FaPhone />, path: '/admin/contact' },
     { id: 'md', label: 'MD Message', icon: <FaUserCircle />, path: '/admin/md' },
   ];
-
-  const handleQuickAdd = () => {
-    const activeItem = menuItems.find(m => m.id === activeMenu);
-    if (activeItem) {
-      navigate(`${activeItem.path}/new`);
-      setMobileMenuOpen(false);
-    }
-  };
 
   return (
     <div className="sdc-admin-dashboard-container">
@@ -139,43 +135,21 @@ export default function AdminDashboard() {
             <p className="sdc-admin-breadcrumb">Admin Panel</p>
           </div>
           
+          {/* ✅ UPDATED HEADER RIGHT SECTION - Single Add User Button */}
           <div className="sdc-admin-header-right">
-            <div className="sdc-admin-stats">
-              <div className="sdc-admin-stat-item">
-                <span className="sdc-admin-stat-label">Countries</span>
-                <span className="sdc-admin-stat-value">6</span>
-              </div>
-              <div className="sdc-admin-stat-item">
-                <span className="sdc-admin-stat-label">Blogs</span>
-                <span className="sdc-admin-stat-value">5</span>
-              </div>
-              <div className="sdc-admin-stat-item">
-                <span className="sdc-admin-stat-label">Users</span>
-                <span className="sdc-admin-stat-value">24</span>
-              </div>
-            </div>
-            
-            <div className="sdc-admin-quick-actions">
-              <button 
-                className="sdc-admin-action-btn" 
-                title="Add New"
-                onClick={handleQuickAdd}
-              >
-                +
-              </button>
-              <button 
-                className="sdc-admin-action-btn" 
-                title="Refresh"
-                onClick={() => window.location.reload()}
-              >
-                ⟳
-              </button>
-            </div>
+            <button 
+              className="sdc-admin-add-user-btn"
+              onClick={handleAddUserClick}
+              title="Add New Admin User"
+            >
+              <FaUserPlus />
+              <span>Add Admin User</span>
+            </button>
           </div>
         </header>
 
         <div className="sdc-admin-content-wrapper">
-          <Outlet />
+          <Outlet /> {/* This will render the AddUser page when on /admin/add-user */}
         </div>
 
         <footer className="sdc-admin-footer">
