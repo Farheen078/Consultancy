@@ -404,3 +404,68 @@
     padding: 6px 10px;
   }
 }
+/* Image Source Selection */
+.sdc-admin-image-source-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.sdc-admin-image-source-btn {
+  flex: 1;
+  padding: 10px 15px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.sdc-admin-image-source-btn:hover {
+  border-color: #cbd5e0;
+  background: #f7fafc;
+}
+
+.sdc-admin-image-source-btn.active {
+  background: #4299e1;
+  color: white;
+  border-color: #4299e1;
+}
+
+/* Current Preview */
+.sdc-admin-current-preview {
+  margin-top: 10px;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: center;
+}
+
+.sdc-admin-current-preview img {
+  max-width: 200px;
+  max-height: 100px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.preview-error {
+  color: #e53e3e;
+  font-size: 14px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sdc-admin-image-source-buttons {
+    flex-direction: column;
+  }
+  
+  .sdc-admin-current-preview img {
+    max-width: 150px;
+  }
+}

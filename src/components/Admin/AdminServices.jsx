@@ -1,4 +1,4 @@
-// src/components/Admin/AdminServices.jsx - COMPLETE
+// src/components/Admin/AdminServices.jsx - HOMEPAGE ONLY VERSION
 import React, { useState, useEffect } from 'react';
 import { 
   collection, 
@@ -34,8 +34,7 @@ import {
   FaListOl,
   FaLink,
   FaExternalLinkAlt,
-  FaHome,
-  FaSitemap
+  FaHome
 } from 'react-icons/fa';
 
 export default function AdminServices() {
@@ -49,16 +48,14 @@ export default function AdminServices() {
   const [uploading, setUploading] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeTab, setActiveTab] = useState('homepage'); // 'homepage' or 'detailed'
   
-  // Form data
+  // Form data - Only homepage fields
   const [formData, setFormData] = useState({
     // Basic Information
     title: '',
     subtitle: '',
     shortDescription: '',
-    detailedDescription: '',
-    type: 'homepage', // 'homepage' or 'detailed'
+    type: 'homepage', // Always homepage
     category: 'General Services',
     
     // Icon/Image
@@ -69,7 +66,6 @@ export default function AdminServices() {
     // Display Settings
     displayOrder: 1,
     showOnHomepage: true,
-    hasDetailPage: false,
     slug: '',
     routePath: '',
     
@@ -94,7 +90,6 @@ export default function AdminServices() {
     { value: 'FaPassport', label: 'Admission Assistance', icon: '🛂' },
     { value: 'FaGlobe', label: 'Study Abroad', icon: '🌍' },
     { value: 'FaListOl', label: 'Test Preparation', icon: '📚' },
-    { value: 'FaSitemap', label: 'Visa Processing', icon: '📋' },
     { value: 'FaLink', label: 'Other Services', icon: '🔗' }
   ];
 
@@ -110,13 +105,7 @@ export default function AdminServices() {
     'Financial Services'
   ];
 
-  // Service types
-  const serviceTypes = [
-    { value: 'homepage', label: 'Homepage Service Card' },
-    { value: 'detailed', label: 'Detailed Service Page' }
-  ];
-
-  // Fetch all services from Firestore
+  // Fetch all homepage services from Firestore
   const fetchServices = async () => {
     setLoading(true);
     try {
@@ -127,17 +116,20 @@ export default function AdminServices() {
       const servicesList = [];
       querySnapshot.forEach((doc) => {
         const data = doc.data();
-        servicesList.push({
-          id: doc.id,
-          ...data,
-          // Convert Firestore timestamp to Date if exists
-          updatedAt: data.updatedAt?.toDate?.() || new Date()
-        });
+        // Only include homepage services
+        if (data.type === 'homepage') {
+          servicesList.push({
+            id: doc.id,
+            ...data,
+            // Convert Firestore timestamp to Date if exists
+            updatedAt: data.updatedAt?.toDate?.() || new Date()
+          });
+        }
       });
       
       setServices(servicesList);
       setFilteredServices(servicesList);
-      console.log('✅ Loaded', servicesList.length, 'services from Firestore');
+      console.log('✅ Loaded', servicesList.length, 'homepage services from Firestore');
     } catch (error) {
       console.error('❌ Error fetching services:', error);
       alert('Failed to load services: ' + error.message);
@@ -151,16 +143,9 @@ export default function AdminServices() {
     fetchServices();
   }, []);
 
-  // Filter services based on search term and active tab
+  // Filter services based on search term
   useEffect(() => {
     let filtered = services;
-    
-    // Filter by active tab
-    if (activeTab === 'homepage') {
-      filtered = filtered.filter(service => service.type === 'homepage');
-    } else if (activeTab === 'detailed') {
-      filtered = filtered.filter(service => service.type === 'detailed');
-    }
     
     // Filter by search term
     if (searchTerm.trim()) {
@@ -173,7 +158,7 @@ export default function AdminServices() {
     }
     
     setFilteredServices(filtered);
-  }, [searchTerm, services, activeTab]);
+  }, [searchTerm, services]);
 
   // Handle form input changes
   const handleInputChange = (e) => {
@@ -191,14 +176,6 @@ export default function AdminServices() {
         [name]: value,
         slug: slug,
         routePath: routePath
-      }));
-    } else if (name === 'type') {
-      // When type changes, adjust other fields
-      setFormData(prev => ({
-        ...prev,
-        [name]: value,
-        hasDetailPage: value === 'detailed',
-        showOnHomepage: value === 'homepage'
       }));
     } else {
       setFormData(prev => ({
@@ -294,15 +271,13 @@ export default function AdminServices() {
       title: '',
       subtitle: '',
       shortDescription: '',
-      detailedDescription: '',
       type: 'homepage',
       category: 'General Services',
       iconName: 'FaUserCheck',
       customIcon: '',
       iconColor: '#1a0c31',
-      displayOrder: services.filter(s => s.type === activeTab).length + 1,
+      displayOrder: services.length + 1,
       showOnHomepage: true,
-      hasDetailPage: false,
       slug: '',
       routePath: '',
       features: [''],
@@ -335,11 +310,6 @@ export default function AdminServices() {
       return false;
     }
 
-    if (formData.type === 'detailed' && !formData.detailedDescription.trim()) {
-      alert('Please enter detailed description for detailed service pages');
-      return false;
-    }
-
     return true;
   };
 
@@ -365,8 +335,7 @@ export default function AdminServices() {
         title: formData.title.trim(),
         subtitle: formData.subtitle.trim(),
         shortDescription: formData.shortDescription.trim(),
-        detailedDescription: formData.detailedDescription.trim(),
-        type: formData.type,
+        type: 'homepage', // Always homepage
         category: formData.category.trim(),
         
         // Icon/Image
@@ -377,7 +346,6 @@ export default function AdminServices() {
         // Display Settings
         displayOrder: formData.displayOrder,
         showOnHomepage: formData.showOnHomepage,
-        hasDetailPage: formData.hasDetailPage,
         slug: formData.slug.trim(),
         routePath: formData.routePath.trim(),
         
@@ -423,15 +391,13 @@ export default function AdminServices() {
       title: service.title || '',
       subtitle: service.subtitle || '',
       shortDescription: service.shortDescription || '',
-      detailedDescription: service.detailedDescription || '',
       type: service.type || 'homepage',
       category: service.category || 'General Services',
       iconName: service.iconName || 'FaUserCheck',
       customIcon: service.customIcon || '',
       iconColor: service.iconColor || '#1a0c31',
-      displayOrder: service.displayOrder || services.filter(s => s.type === service.type).length + 1,
+      displayOrder: service.displayOrder || services.length + 1,
       showOnHomepage: service.showOnHomepage !== false,
-      hasDetailPage: service.hasDetailPage || false,
       slug: service.slug || '',
       routePath: service.routePath || '',
       features: service.features || [''],
@@ -443,7 +409,6 @@ export default function AdminServices() {
     });
     setEditingId(service.id);
     setIconPreview(service.customIcon || '');
-    setActiveTab(service.type || 'homepage');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -509,10 +474,8 @@ export default function AdminServices() {
       newOrder = currentOrder + 1;
     }
     
-    // Find service at new order position (same type)
-    const swapService = services.find(s => 
-      s.displayOrder === newOrder && s.type === service.type
-    );
+    // Find service at new order position
+    const swapService = services.find(s => s.displayOrder === newOrder);
     
     try {
       // Update both services in Firestore
@@ -550,7 +513,6 @@ export default function AdminServices() {
       case 'FaPassport': return <FaPassport />;
       case 'FaGlobe': return <FaGlobe />;
       case 'FaListOl': return <FaListOl />;
-      case 'FaSitemap': return <FaSitemap />;
       case 'FaLink': return <FaLink />;
       default: return <FaCogs />;
     }
@@ -560,88 +522,43 @@ export default function AdminServices() {
   const renderPreview = () => {
     const iconToShow = getIconDisplay(formData.iconName, iconPreview, formData.iconColor);
     
-    if (formData.type === 'homepage') {
-      return (
-        <div className="sdc-service-preview">
-          <h3><FaEye /> Preview - Homepage Service Card:</h3>
-          <div className="sdc-service-preview-grid">
-            <div className="sdc-service-preview-card">
-              <div 
-                className="sdc-service-preview-icon"
-                style={{ color: formData.iconColor }}
-              >
-                {iconToShow}
-              </div>
-              <div className="sdc-service-preview-content">
-                <h4 className="sdc-service-preview-title">
-                  {formData.title || 'Service Title'}
-                </h4>
-                <p className="sdc-service-preview-subtitle">
-                  {formData.subtitle || 'Service subtitle will appear here...'}
-                </p>
-                <p className="sdc-service-preview-desc">
-                  {formData.shortDescription || 'Service description will appear here...'}
-                </p>
-                
-                {formData.features[0] && formData.features[0].trim() && (
-                  <div className="sdc-service-preview-features">
-                    <strong>Key Features:</strong>
-                    <ul>
-                      {formData.features.filter(f => f.trim()).map((feature, idx) => (
-                        <li key={idx}>{feature}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
+    return (
+      <div className="sdc-service-preview">
+        <h3><FaEye /> Preview - Homepage Service Card:</h3>
+        <div className="sdc-service-preview-grid">
+          <div className="sdc-service-preview-card">
+            <div 
+              className="sdc-service-preview-icon"
+              style={{ color: formData.iconColor }}
+            >
+              {iconToShow}
             </div>
-          </div>
-        </div>
-      );
-    } else {
-      return (
-        <div className="sdc-service-preview">
-          <h3><FaEye /> Preview - Detailed Service Page:</h3>
-          <div className="sdc-service-preview-detailed">
-            <div className="sdc-service-preview-detailed-header">
-              <div 
-                className="sdc-service-preview-detailed-icon"
-                style={{ color: formData.iconColor }}
-              >
-                {iconToShow}
-              </div>
-              <div>
-                <h4 className="sdc-service-preview-detailed-title">
-                  {formData.title || 'Service Title'}
-                </h4>
-                <p className="sdc-service-preview-detailed-subtitle">
-                  {formData.subtitle || 'Service subtitle'}
-                </p>
-              </div>
-            </div>
-            
-            <div className="sdc-service-preview-detailed-content">
-              <h5>Service Overview:</h5>
-              <p>{formData.shortDescription || 'Short description...'}</p>
-              
-              <h5>Detailed Description:</h5>
-              <p>{formData.detailedDescription || 'Detailed description will appear here...'}</p>
+            <div className="sdc-service-preview-content">
+              <h4 className="sdc-service-preview-title">
+                {formData.title || 'Service Title'}
+              </h4>
+              <p className="sdc-service-preview-subtitle">
+                {formData.subtitle || 'Service subtitle will appear here...'}
+              </p>
+              <p className="sdc-service-preview-desc">
+                {formData.shortDescription || 'Service description will appear here...'}
+              </p>
               
               {formData.features[0] && formData.features[0].trim() && (
-                <>
-                  <h5>Key Features:</h5>
+                <div className="sdc-service-preview-features">
+                  <strong>Key Features:</strong>
                   <ul>
                     {formData.features.filter(f => f.trim()).map((feature, idx) => (
                       <li key={idx}>{feature}</li>
                     ))}
                   </ul>
-                </>
+                </div>
               )}
             </div>
           </div>
         </div>
-      );
-    }
+      </div>
+    );
   };
 
   return (
@@ -649,27 +566,11 @@ export default function AdminServices() {
       {/* Header */}
       <div className="sdc-admin-services-header">
         <h1 className="sdc-admin-services-title">
-          <FaCogs /> {editingId ? '✏️ Edit Service' : '➕ Add New Service'}
+          <FaHome /> {editingId ? '✏️ Edit Homepage Service' : '➕ Add New Homepage Service'}
         </h1>
         <p className="sdc-admin-services-subtitle">
-          Manage services displayed on homepage and detailed service pages.
+          Manage homepage service cards displayed on your website.
         </p>
-      </div>
-
-      {/* Tab Navigation */}
-      <div className="sdc-admin-services-tabs">
-        <button 
-          className={`sdc-admin-tab-btn ${activeTab === 'homepage' ? 'active' : ''}`}
-          onClick={() => setActiveTab('homepage')}
-        >
-          <FaHome /> Homepage Services
-        </button>
-        <button 
-          className={`sdc-admin-tab-btn ${activeTab === 'detailed' ? 'active' : ''}`}
-          onClick={() => setActiveTab('detailed')}
-        >
-          <FaSitemap /> Detailed Services
-        </button>
       </div>
 
       {/* Form Section */}
@@ -722,28 +623,6 @@ export default function AdminServices() {
 
             <div className="sdc-admin-form-row">
               <div className="sdc-admin-form-group">
-                <label htmlFor="type">
-                  Service Type
-                </label>
-                <select
-                  id="type"
-                  name="type"
-                  value={formData.type}
-                  onChange={handleInputChange}
-                  className="sdc-admin-select"
-                >
-                  {serviceTypes.map(type => (
-                    <option key={type.value} value={type.value}>
-                      {type.label}
-                    </option>
-                  ))}
-                </select>
-                <small>
-                  {formData.type === 'homepage' ? 'Appears as card on homepage' : 'Has detailed service page'}
-                </small>
-              </div>
-
-              <div className="sdc-admin-form-group">
                 <label htmlFor="category">
                   Category
                 </label>
@@ -780,23 +659,23 @@ export default function AdminServices() {
             </div>
           </div>
 
-          {/* SECTION 2: Descriptions */}
+          {/* SECTION 2: Description */}
           <div className="sdc-admin-form-section">
             <h3 className="sdc-admin-section-title">
-              📝 Descriptions
+              📝 Description
             </h3>
             
             <div className="sdc-admin-form-group">
               <label htmlFor="shortDescription">
                 Short Description <span className="required">*</span>
-                <small> - Appears in cards and lists</small>
+                <small> - Appears on homepage cards</small>
               </label>
               <textarea
                 id="shortDescription"
                 name="shortDescription"
                 value={formData.shortDescription}
                 onChange={handleInputChange}
-                placeholder="Brief overview of the service (appears in cards and lists)"
+                placeholder="Brief overview of the service (appears on homepage cards)"
                 required
                 rows="3"
                 className="sdc-admin-textarea"
@@ -804,26 +683,6 @@ export default function AdminServices() {
               />
               <small>{formData.shortDescription.length}/200 characters</small>
             </div>
-
-            {formData.type === 'detailed' && (
-              <div className="sdc-admin-form-group">
-                <label htmlFor="detailedDescription">
-                  Detailed Description <span className="required">*</span>
-                  <small> - For detailed service pages</small>
-                </label>
-                <textarea
-                  id="detailedDescription"
-                  name="detailedDescription"
-                  value={formData.detailedDescription}
-                  onChange={handleInputChange}
-                  placeholder="Complete description of the service for detailed pages..."
-                  required={formData.type === 'detailed'}
-                  rows="6"
-                  className="sdc-admin-textarea"
-                />
-                <small>{formData.detailedDescription.length} characters</small>
-              </div>
-            )}
           </div>
 
           {/* SECTION 3: Icon/Visual */}
@@ -1006,35 +865,18 @@ export default function AdminServices() {
                 </label>
               </div>
 
-              {formData.type === 'homepage' && (
-                <div className="sdc-admin-form-group">
-                  <label className="sdc-admin-checkbox-label">
-                    <input
-                      type="checkbox"
-                      name="showOnHomepage"
-                      checked={formData.showOnHomepage}
-                      onChange={handleInputChange}
-                      className="sdc-admin-checkbox"
-                    />
-                    <span className="sdc-admin-checkbox-text">Show on Homepage</span>
-                  </label>
-                </div>
-              )}
-
-              {formData.type === 'detailed' && (
-                <div className="sdc-admin-form-group">
-                  <label className="sdc-admin-checkbox-label">
-                    <input
-                      type="checkbox"
-                      name="hasDetailPage"
-                      checked={formData.hasDetailPage}
-                      onChange={handleInputChange}
-                      className="sdc-admin-checkbox"
-                    />
-                    <span className="sdc-admin-checkbox-text">Has Detail Page</span>
-                  </label>
-                </div>
-              )}
+              <div className="sdc-admin-form-group">
+                <label className="sdc-admin-checkbox-label">
+                  <input
+                    type="checkbox"
+                    name="showOnHomepage"
+                    checked={formData.showOnHomepage}
+                    onChange={handleInputChange}
+                    className="sdc-admin-checkbox"
+                  />
+                  <span className="sdc-admin-checkbox-text">Show on Homepage</span>
+                </label>
+              </div>
             </div>
 
             <div className="sdc-admin-form-group">
@@ -1150,8 +992,7 @@ export default function AdminServices() {
       <div className="sdc-admin-services-list-section">
         <div className="sdc-admin-list-header">
           <h2>
-            <FaCogs /> {activeTab === 'homepage' ? 'Homepage Services' : 'Detailed Services'} 
-            ({filteredServices.length})
+            <FaHome /> Homepage Services ({filteredServices.length})
             <small> - All data fetched from Firebase Firestore</small>
           </h2>
           <div className="sdc-admin-list-actions">
@@ -1159,7 +1000,7 @@ export default function AdminServices() {
               <FaSearch className="sdc-admin-search-icon" />
               <input
                 type="text"
-                placeholder={`Search ${activeTab} services...`}
+                placeholder="Search homepage services..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="sdc-admin-search-input"
@@ -1179,11 +1020,11 @@ export default function AdminServices() {
         {loading ? (
           <div className="sdc-admin-loading">
             <div className="sdc-admin-spinner"></div>
-            <p>Loading services from Firebase...</p>
+            <p>Loading homepage services from Firebase...</p>
           </div>
         ) : filteredServices.length === 0 ? (
           <div className="sdc-admin-empty-state">
-            <p>📭 {searchTerm ? `No ${activeTab} services found matching your search.` : `No ${activeTab} services found. Add your first service above!`}</p>
+            <p>📭 {searchTerm ? 'No homepage services found matching your search.' : 'No homepage services found. Add your first service above!'}</p>
           </div>
         ) : (
           <div className="sdc-admin-services-table-container">
@@ -1193,7 +1034,7 @@ export default function AdminServices() {
                   <th>Order</th>
                   <th>Icon</th>
                   <th>Service Details</th>
-                  <th>Category & Type</th>
+                  <th>Category</th>
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
@@ -1238,9 +1079,6 @@ export default function AdminServices() {
                     <td className="sdc-admin-info-cell">
                       <div className="sdc-admin-service-name">
                         <strong>{service.title}</strong>
-                        {service.hasDetailPage && (
-                          <span className="sdc-admin-has-detail" title="Has detail page">📄</span>
-                        )}
                       </div>
                       <small className="sdc-admin-service-subtitle">
                         {service.subtitle}
@@ -1257,9 +1095,6 @@ export default function AdminServices() {
                     <td className="sdc-admin-category-cell">
                       <div className="sdc-admin-category-tag">
                         {service.category || 'General Services'}
-                      </div>
-                      <div className="sdc-admin-type-tag">
-                        {service.type === 'homepage' ? '🏠 Homepage' : '📋 Detailed'}
                       </div>
                       {service.routePath && (
                         <small className="sdc-admin-route-path">
@@ -1314,9 +1149,9 @@ export default function AdminServices() {
             
             <div className="sdc-admin-table-footer">
               <p>
-                Showing {filteredServices.length} of {services.filter(s => s.type === activeTab).length} {activeTab} services.
+                Showing {filteredServices.length} of {services.length} homepage services.
                 {searchTerm && ' (Filtered by search)'}
-                Active services will appear on the website.
+                Active services will appear on the homepage.
               </p>
             </div>
           </div>

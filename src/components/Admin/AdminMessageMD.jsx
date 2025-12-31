@@ -1,6 +1,6 @@
-// src/components/Admin/AdminMessageMD.jsx - CORRECTED VERSION
+// src/components/Admin/AdminMessageMD.jsx - WITH URL SYSTEM & FIXED IMAGE
 import React, { useState, useEffect } from 'react';
-import { doc, getDoc, updateDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from '../../firebase-config';
 import './AdminMessageMD.css';
@@ -17,7 +17,9 @@ import {
   FaFileAlt,
   FaSignature,
   FaHome,
-  FaHeading
+  FaHeading,
+  FaExclamationTriangle,
+  FaLink
 } from 'react-icons/fa';
 
 export default function AdminMessageMD() {
@@ -29,6 +31,9 @@ export default function AdminMessageMD() {
   const [showPreview, setShowPreview] = useState(false);
   const [messageId, setMessageId] = useState('');
   const [initialData, setInitialData] = useState(null);
+  const [imageSource, setImageSource] = useState('url'); // 'url' or 'upload'
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
   // Form data
   const [formData, setFormData] = useState({
@@ -36,8 +41,9 @@ export default function AdminMessageMD() {
     heroTitle: 'Message From Managing Director',
     breadcrumbText: 'Message From MD',
     
-    // Image
-    mdImage: '',
+    // Image (URL or Upload)
+    imageUrl: '', // For URL input
+    mdImage: '', // Final image URL (from URL or upload)
     mdImageAlt: 'Managing Director',
     
     // Content
@@ -51,7 +57,7 @@ export default function AdminMessageMD() {
     
     // Signature
     signatureName: 'Managing Director, SDC',
-    signaturePrefix: '—', // Could be "—", "Sincerely,", etc.
+    signaturePrefix: '—',
     
     // Meta
     active: true,
@@ -61,15 +67,19 @@ export default function AdminMessageMD() {
   // Fetch existing MD message from Firestore
   const fetchMDMessage = async () => {
     setLoading(true);
+    setError('');
     try {
-      const docRef = doc(db, 'mdMessage', 'current'); // Using a fixed document ID
+      const docRef = doc(db, 'mdMessage', 'current');
       const docSnap = await getDoc(docRef);
       
       if (docSnap.exists()) {
         const data = docSnap.data();
+        console.log('📥 Fetched MD message:', data);
+        
         setFormData({
           heroTitle: data.heroTitle || 'Message From Managing Director',
           breadcrumbText: data.breadcrumbText || 'Message From MD',
+          imageUrl: '', // Reset URL input
           mdImage: data.mdImage || '',
           mdImageAlt: data.mdImageAlt || 'Managing Director',
           highlightQuote: data.highlightQuote || `"Education is not just about choosing a country; it's about choosing a future."`,
@@ -84,16 +94,23 @@ export default function AdminMessageMD() {
           active: data.active !== false,
           lastUpdated: data.lastUpdated || null
         });
+        
         setMessageId(docSnap.id);
         setImagePreview(data.mdImage || '');
         setInitialData(data);
-        console.log('✅ Loaded MD message from Firestore');
+        
+        // Set image source based on existing image
+        if (data.mdImage && data.mdImage.startsWith('http')) {
+          setImageSource('url');
+        }
+        
+        console.log('✅ MD message loaded successfully');
       } else {
-        console.log('ℹ️ No existing MD message found, using default values');
+        console.log('ℹ️ No existing MD message, using defaults');
       }
     } catch (error) {
       console.error('❌ Error fetching MD message:', error);
-      alert('Failed to load MD message: ' + error.message);
+      setError('Failed to load MD message: ' + error.message);
     } finally {
       setLoading(false);
     }
@@ -112,6 +129,11 @@ export default function AdminMessageMD() {
       ...prev,
       [name]: type === 'checkbox' ? checked : value
     }));
+    
+    // If image URL is changed, update preview
+    if (name === 'imageUrl' && value.trim()) {
+      setImagePreview(value.trim());
+    }
   };
 
   // Handle paragraph changes
@@ -125,23 +147,24 @@ export default function AdminMessageMD() {
     }));
   };
 
-  // Handle image selection
+  // Handle image selection for upload
   const handleImageSelect = (e) => {
     const file = e.target.files[0];
     if (file) {
       // Validate file type
       if (!file.type.match('image.*')) {
-        alert('Please select an image file (JPG, PNG, etc.)');
+        setError('Please select an image file (JPG, PNG, etc.)');
         return;
       }
       
       // Validate file size (max 5MB)
       if (file.size > 5 * 1024 * 1024) {
-        alert('Image size should be less than 5MB');
+        setError('Image size should be less than 5MB');
         return;
       }
       
       setImageFile(file);
+      setError(''); // Clear any previous errors
       
       // Create preview
       const reader = new FileReader();
@@ -153,24 +176,28 @@ export default function AdminMessageMD() {
   };
 
   // Upload image to Firebase Storage
-  const uploadImage = async () => {
-    if (!imageFile) return formData.mdImage;
-    
+  const uploadImage = async (file) => {
     try {
+      console.log('📤 Starting image upload...');
+      
       // Create unique filename
-      const fileName = `md-photo_${Date.now()}_${imageFile.name.replace(/[^a-zA-Z0-9.]/g, '_')}`;
+      const fileName = `md-photo_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '_')}`;
       const storageRef = ref(storage, `md-message/${fileName}`);
       
-      console.log('📤 Uploading MD image:', fileName);
-      await uploadBytes(storageRef, imageFile);
+      console.log('📁 Uploading file:', fileName);
       
+      // Upload to storage
+      await uploadBytes(storageRef, file);
+      console.log('✅ File uploaded to storage');
+      
+      // Get download URL
       const downloadURL = await getDownloadURL(storageRef);
-      console.log('✅ MD image uploaded. URL:', downloadURL);
+      console.log('🔗 Got download URL:', downloadURL);
       
       return downloadURL;
     } catch (error) {
-      console.error('❌ Error uploading image:', error);
-      throw error;
+      console.error('❌ Image upload failed:', error);
+      throw new Error('Image upload failed: ' + error.message);
     }
   };
 
@@ -183,6 +210,7 @@ export default function AdminMessageMD() {
       setFormData({
         heroTitle: 'Message From Managing Director',
         breadcrumbText: 'Message From MD',
+        imageUrl: '',
         mdImage: '',
         mdImageAlt: 'Managing Director',
         highlightQuote: `"Education is not just about choosing a country; it's about choosing a future."`,
@@ -200,38 +228,56 @@ export default function AdminMessageMD() {
       setImagePreview('');
     }
     setImageFile(null);
+    setImageSource('url');
+    setError('');
+    setSuccess('');
+  };
+
+  // Get final image URL based on selected source
+  const getFinalImageUrl = () => {
+    if (imageSource === 'upload' && imageFile) {
+      return null; // Will be uploaded
+    } else if (imageSource === 'url' && formData.imageUrl.trim()) {
+      return formData.imageUrl.trim();
+    } else if (formData.mdImage) {
+      return formData.mdImage; // Existing image
+    }
+    return '';
   };
 
   // Validate form
   const validateForm = () => {
     if (!formData.heroTitle.trim()) {
-      alert('Please enter hero title');
+      setError('Please enter hero title');
       return false;
     }
 
     if (!formData.highlightQuote.trim()) {
-      alert('Please enter highlight quote');
+      setError('Please enter highlight quote');
       return false;
     }
 
     // Check all paragraphs
     for (let i = 0; i < formData.paragraphs.length; i++) {
       if (!formData.paragraphs[i].trim()) {
-        alert(`Please enter paragraph ${i + 1}`);
+        setError(`Please enter paragraph ${i + 1}`);
         return false;
       }
     }
 
     if (!formData.signatureName.trim()) {
-      alert('Please enter signature');
+      setError('Please enter signature');
       return false;
     }
 
-    if (!formData.mdImage && !imageFile) {
-      alert('Please upload MD photo');
+    // Check if we have at least one image source
+    const finalImageUrl = getFinalImageUrl();
+    if (!finalImageUrl && !formData.mdImage) {
+      setError('Please provide MD photo (upload or URL)');
       return false;
     }
 
+    setError('');
     return true;
   };
 
@@ -242,13 +288,22 @@ export default function AdminMessageMD() {
     if (!validateForm()) return;
 
     setSaving(true);
+    setError('');
+    setSuccess('');
     
     try {
-      let imageUrl = formData.mdImage;
+      let finalImageUrl = '';
       
-      // Upload new image if selected
-      if (imageFile) {
-        imageUrl = await uploadImage();
+      if (imageSource === 'upload' && imageFile) {
+        console.log('🖼️ Uploading new image...');
+        finalImageUrl = await uploadImage(imageFile);
+        console.log('✅ Image uploaded, URL:', finalImageUrl);
+      } else if (imageSource === 'url' && formData.imageUrl.trim()) {
+        console.log('🔗 Using image URL:', formData.imageUrl);
+        finalImageUrl = formData.imageUrl.trim();
+      } else if (formData.mdImage) {
+        console.log('ℹ️ Using existing image:', formData.mdImage);
+        finalImageUrl = formData.mdImage;
       }
 
       const mdData = {
@@ -257,7 +312,7 @@ export default function AdminMessageMD() {
         breadcrumbText: formData.breadcrumbText.trim(),
         
         // Image
-        mdImage: imageUrl,
+        mdImage: finalImageUrl,
         mdImageAlt: formData.mdImageAlt.trim() || 'Managing Director',
         
         // Content
@@ -270,31 +325,78 @@ export default function AdminMessageMD() {
         
         // Meta
         active: formData.active,
-        lastUpdated: new Date()
+        lastUpdated: new Date(),
+        createdAt: formData.lastUpdated ? formData.lastUpdated : new Date()
       };
 
-      // Create or update in Firestore
+      console.log('💾 Saving data to Firestore:', mdData);
+
+      // Use setDoc with merge: true
       const docRef = doc(db, 'mdMessage', 'current');
-      
-      await updateDoc(docRef, mdData);
+      await setDoc(docRef, mdData, { merge: true });
       
       console.log('✅ MD message saved to Firestore');
-      alert('✅ MD message saved successfully!');
       
-      // Update initial data
+      // Update state
       setInitialData(mdData);
       setMessageId('current');
+      setFormData(prev => ({ 
+        ...prev, 
+        mdImage: finalImageUrl,
+        imageUrl: '' // Clear URL input
+      }));
+      setImagePreview(finalImageUrl);
       setImageFile(null);
+      setSuccess('✅ MD message saved successfully!');
+      
+      // Auto-clear success message after 5 seconds
+      setTimeout(() => setSuccess(''), 5000);
       
     } catch (error) {
       console.error('❌ Error saving MD message:', error);
-      alert('Failed to save MD message: ' + error.message);
+      setError('Failed to save: ' + error.message);
     } finally {
       setSaving(false);
     }
   };
 
-  // Preview how it will look - UPDATED TO FIX LINK ERROR
+  // Add new paragraph
+  const addParagraph = () => {
+    setFormData(prev => ({
+      ...prev,
+      paragraphs: [...prev.paragraphs, '']
+    }));
+  };
+
+  // Remove paragraph
+  const removeParagraph = (index) => {
+    if (formData.paragraphs.length <= 1) {
+      setError('At least one paragraph is required');
+      return;
+    }
+    
+    const newParagraphs = [...formData.paragraphs];
+    newParagraphs.splice(index, 1);
+    
+    setFormData(prev => ({
+      ...prev,
+      paragraphs: newParagraphs
+    }));
+  };
+
+  // Get preview image
+  const getPreviewImage = () => {
+    if (imageSource === 'upload' && imagePreview) {
+      return imagePreview;
+    } else if (imageSource === 'url' && formData.imageUrl) {
+      return formData.imageUrl;
+    } else if (formData.mdImage) {
+      return formData.mdImage;
+    }
+    return '';
+  };
+
+  // Preview how it will look
   const renderPreview = () => {
     const signature = formData.signaturePrefix 
       ? `${formData.signaturePrefix} ${formData.signatureName}`
@@ -309,7 +411,6 @@ export default function AdminMessageMD() {
           <div className="md-hero-section">
             <h1>{formData.heroTitle || 'Message From Managing Director'}</h1>
             <div className="md-breadcrumb">
-              {/* FIXED: Changed Link to div for preview only */}
               <div className="about-us-breadcrumb-link">
                 <FaHome /> Home
               </div>
@@ -324,11 +425,19 @@ export default function AdminMessageMD() {
           <div className="md-wrapper">
             <div className="md-section">
               
-              {/* Left Image */}
+              {/* Left Image - FIXED HEIGHT LIKE ORIGINAL */}
               <div className="md-photo">
                 <img 
-                  src={imagePreview || formData.mdImage || 'https://via.placeholder.com/500x750?text=MD+Photo'} 
+                  src={getPreviewImage() || 'https://via.placeholder.com/500x750?text=MD+Photo+Here'} 
                   alt={formData.mdImageAlt || 'Managing Director'} 
+                  onError={(e) => {
+                    e.target.src = 'https://via.placeholder.com/500x750?text=Image+Not+Found';
+                  }}
+                  style={{
+                    width: '500px',
+                    height: '750px',
+                    objectFit: 'cover'
+                  }}
                 />
               </div>
               
@@ -376,6 +485,29 @@ export default function AdminMessageMD() {
         </p>
       </div>
 
+      {/* Status Messages */}
+      {error && (
+        <div className="sdc-admin-error-message">
+          <FaExclamationTriangle /> {error}
+        </div>
+      )}
+
+      {success && (
+        <div className="sdc-admin-success-message">
+          <FaCheck /> {success}
+        </div>
+      )}
+
+      {/* Info Box */}
+      <div className="sdc-admin-info-box">
+        <h4>📝 Note:</h4>
+        <p>
+          • Recommended image size: 500x750px (portrait)<br/>
+          • You can use image URL or upload from computer<br/>
+          • Changes are saved to Firestore automatically
+        </p>
+      </div>
+
       {/* Form Section */}
       <div className="sdc-admin-md-form-section">
         <form onSubmit={handleSave} className="sdc-admin-md-form">
@@ -400,6 +532,7 @@ export default function AdminMessageMD() {
                   placeholder="Message From Managing Director"
                   required
                   className="sdc-admin-input"
+                  disabled={saving}
                 />
               </div>
 
@@ -415,91 +548,148 @@ export default function AdminMessageMD() {
                   onChange={handleInputChange}
                   placeholder="Message From MD"
                   className="sdc-admin-input"
+                  disabled={saving}
                 />
               </div>
             </div>
           </div>
 
-          {/* SECTION 2: MD Photo */}
+          {/* SECTION 2: MD Photo - WITH URL/UPLOAD OPTIONS */}
           <div className="sdc-admin-form-section">
             <h3 className="sdc-admin-section-title">
               <FaImage /> Managing Director Photo
             </h3>
             
-            <div className="sdc-admin-form-row">
-              <div className="sdc-admin-form-group">
-                <label htmlFor="mdImageAlt">
-                  Image Alt Text
-                </label>
-                <input
-                  type="text"
-                  id="mdImageAlt"
-                  name="mdImageAlt"
-                  value={formData.mdImageAlt}
-                  onChange={handleInputChange}
-                  placeholder="Managing Director of SDC"
-                  className="sdc-admin-input"
-                />
-                <small>For accessibility and SEO</small>
+            {/* Image Source Selection */}
+            <div className="sdc-admin-form-group">
+              <label>Image Source</label>
+              <div className="sdc-admin-image-source-buttons">
+                <button
+                  type="button"
+                  className={`sdc-admin-image-source-btn ${imageSource === 'url' ? 'active' : ''}`}
+                  onClick={() => setImageSource('url')}
+                  disabled={saving}
+                >
+                  <FaLink /> Use Image URL
+                </button>
+                <button
+                  type="button"
+                  className={`sdc-admin-image-source-btn ${imageSource === 'upload' ? 'active' : ''}`}
+                  onClick={() => setImageSource('upload')}
+                  disabled={saving}
+                >
+                  <FaUpload /> Upload Image
+                </button>
               </div>
             </div>
 
-            <div className="sdc-admin-form-group">
-              <label htmlFor="image">
-                MD Photo <span className="required">*</span>
-                <small> - Recommended: Portrait orientation, professional photo</small>
-              </label>
-              
-              <div className="sdc-admin-image-upload-container">
-                {/* Image Preview */}
-                {(imagePreview || formData.mdImage) && (
-                  <div className="sdc-admin-image-preview-md">
-                    <img 
-                      src={imagePreview || formData.mdImage} 
-                      alt="Preview" 
-                    />
-                    <button
-                      type="button"
-                      className="sdc-admin-remove-image"
-                      onClick={() => {
-                        setImagePreview('');
-                        setImageFile(null);
-                        setFormData({...formData, mdImage: ''});
-                      }}
-                      title="Remove image"
-                    >
-                      <FaTimes />
-                    </button>
-                  </div>
-                )}
+            {/* URL Input */}
+            {imageSource === 'url' && (
+              <div className="sdc-admin-form-group">
+                <label htmlFor="imageUrl">
+                  Image URL <span className="required">*</span>
+                </label>
+                <input
+                  type="url"
+                  id="imageUrl"
+                  name="imageUrl"
+                  value={formData.imageUrl}
+                  onChange={handleInputChange}
+                  placeholder="https://example.com/md-photo.jpg"
+                  required={imageSource === 'url'}
+                  className="sdc-admin-input"
+                  disabled={saving}
+                />
+                <small>Paste direct image URL. Recommended for faster saving.</small>
+              </div>
+            )}
 
-                {/* Upload Button */}
-                <div className="sdc-admin-upload-area">
-                  <input
-                    type="file"
-                    id="md-image-upload"
-                    accept="image/*"
-                    onChange={handleImageSelect}
-                    className="sdc-admin-file-input"
-                  />
-                  <label htmlFor="md-image-upload" className="sdc-admin-upload-label">
-                    <FaUpload className="sdc-admin-upload-icon" />
-                    <span>
-                      {imageFile ? 'Change Photo' : 'Upload MD Photo'}
-                    </span>
-                    <small>Click to select image file</small>
-                  </label>
-                  
-                  {imageFile && (
-                    <div className="sdc-admin-file-info">
-                      <span className="sdc-admin-file-name">{imageFile.name}</span>
-                      <span className="sdc-admin-file-size">
-                        {(imageFile.size / 1024).toFixed(1)} KB
-                      </span>
+            {/* Upload Input */}
+            {imageSource === 'upload' && (
+              <div className="sdc-admin-form-group">
+                <label>
+                  Upload Image <span className="required">*</span>
+                  <small> - Max 5MB, JPG/PNG, Portrait orientation</small>
+                </label>
+                
+                <div className="sdc-admin-image-upload-container">
+                  {/* Image Preview */}
+                  {(imagePreview || formData.mdImage) && (
+                    <div className="sdc-admin-image-preview-md">
+                      <img 
+                        src={getPreviewImage()} 
+                        alt="MD Preview" 
+                        onError={(e) => {
+                          e.target.src = 'https://via.placeholder.com/320x480?text=Image+Error';
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="sdc-admin-remove-image"
+                        onClick={() => {
+                          setImagePreview('');
+                          setImageFile(null);
+                          setFormData(prev => ({...prev, mdImage: ''}));
+                        }}
+                        title="Remove image"
+                        disabled={saving}
+                      >
+                        <FaTimes />
+                      </button>
                     </div>
                   )}
+
+                  {/* Upload Button */}
+                  <div className="sdc-admin-upload-area">
+                    <input
+                      type="file"
+                      id="md-image-upload"
+                      accept="image/*"
+                      onChange={handleImageSelect}
+                      className="sdc-admin-file-input"
+                      disabled={saving}
+                    />
+                    <label 
+                      htmlFor="md-image-upload" 
+                      className="sdc-admin-upload-label"
+                      style={saving ? { opacity: 0.6, cursor: 'not-allowed' } : {}}
+                    >
+                      <FaUpload className="sdc-admin-upload-icon" />
+                      <span>
+                        {imageFile ? 'Change Photo' : 'Choose Image'}
+                      </span>
+                      <small>Click to select image file</small>
+                    </label>
+                    
+                    {imageFile && (
+                      <div className="sdc-admin-file-info">
+                        <span className="sdc-admin-file-name">{imageFile.name}</span>
+                        <span className="sdc-admin-file-size">
+                          {(imageFile.size / 1024).toFixed(1)} KB
+                        </span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
+            )}
+
+            {/* Image Alt Text */}
+            <div className="sdc-admin-form-group">
+              <label htmlFor="mdImageAlt">
+                Image Alt Text
+              </label>
+              <input
+                type="text"
+                id="mdImageAlt"
+                name="mdImageAlt"
+                value={formData.mdImageAlt}
+                onChange={handleInputChange}
+                placeholder="Managing Director of SDC"
+                className="sdc-admin-input"
+                disabled={saving}
+              />
+              <small>For accessibility and SEO</small>
             </div>
           </div>
 
@@ -523,28 +713,62 @@ export default function AdminMessageMD() {
                 rows="3"
                 className="sdc-admin-textarea"
                 maxLength="300"
+                disabled={saving}
               />
-              <small>{formData.highlightQuote.length}/300 characters</small>
+              <div className="sdc-admin-char-count">
+                {formData.highlightQuote.length}/300 characters
+              </div>
             </div>
 
-            {formData.paragraphs.map((paragraph, index) => (
-              <div className="sdc-admin-form-group" key={index}>
-                <label htmlFor={`paragraph-${index}`}>
-                  Paragraph {index + 1} <span className="required">*</span>
-                </label>
-                <textarea
-                  id={`paragraph-${index}`}
-                  value={paragraph}
-                  onChange={(e) => handleParagraphChange(index, e.target.value)}
-                  placeholder={`Enter paragraph ${index + 1} text`}
-                  required
-                  rows="4"
-                  className="sdc-admin-textarea"
-                  maxLength="500"
-                />
-                <small>{paragraph.length}/500 characters</small>
+            {/* Paragraphs Management */}
+            <div className="sdc-admin-paragraphs-section">
+              <div className="sdc-admin-paragraphs-header">
+                <h4>Message Paragraphs</h4>
+                <button
+                  type="button"
+                  className="sdc-admin-add-btn"
+                  onClick={addParagraph}
+                  disabled={saving}
+                >
+                  + Add Paragraph
+                </button>
               </div>
-            ))}
+
+              {formData.paragraphs.map((paragraph, index) => (
+                <div className="sdc-admin-paragraph-item" key={index}>
+                  <div className="sdc-admin-paragraph-header">
+                    <label htmlFor={`paragraph-${index}`}>
+                      Paragraph {index + 1} <span className="required">*</span>
+                    </label>
+                    {formData.paragraphs.length > 1 && (
+                      <button
+                        type="button"
+                        className="sdc-admin-remove-btn"
+                        onClick={() => removeParagraph(index)}
+                        disabled={saving}
+                        title="Remove paragraph"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                  <textarea
+                    id={`paragraph-${index}`}
+                    value={paragraph}
+                    onChange={(e) => handleParagraphChange(index, e.target.value)}
+                    placeholder={`Enter paragraph ${index + 1} text`}
+                    required
+                    rows="4"
+                    className="sdc-admin-textarea"
+                    maxLength="500"
+                    disabled={saving}
+                  />
+                  <div className="sdc-admin-char-count">
+                    {paragraph.length}/500 characters
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* SECTION 4: Signature */}
@@ -566,6 +790,7 @@ export default function AdminMessageMD() {
                   onChange={handleInputChange}
                   placeholder="— (Dash) or Sincerely, etc."
                   className="sdc-admin-input"
+                  disabled={saving}
                 />
               </div>
 
@@ -582,6 +807,7 @@ export default function AdminMessageMD() {
                   placeholder="Managing Director, SDC"
                   required
                   className="sdc-admin-input"
+                  disabled={saving}
                 />
               </div>
             </div>
@@ -602,6 +828,7 @@ export default function AdminMessageMD() {
                     checked={formData.active}
                     onChange={handleInputChange}
                     className="sdc-admin-checkbox"
+                    disabled={saving}
                   />
                   <span className="sdc-admin-checkbox-text">Active (Show on website)</span>
                 </label>
@@ -612,6 +839,7 @@ export default function AdminMessageMD() {
                   type="button"
                   className="sdc-admin-preview-btn"
                   onClick={() => setShowPreview(!showPreview)}
+                  disabled={saving}
                 >
                   <FaEye /> {showPreview ? 'Hide Preview' : 'Show Preview'}
                 </button>
@@ -635,7 +863,9 @@ export default function AdminMessageMD() {
                   Saving...
                 </>
               ) : (
-                <>Save Changes <FaSave /></>
+                <>
+                  <FaSave /> Save Changes
+                </>
               )}
             </button>
             
@@ -645,13 +875,13 @@ export default function AdminMessageMD() {
               onClick={resetForm}
               disabled={saving}
             >
-              <FaUndo /> Reset to Original
+              <FaUndo /> Reset Form
             </button>
             
             <div className="sdc-admin-form-status">
               {messageId && (
                 <p className="sdc-admin-status-message">
-                  <FaCheck /> Connected to Firestore. Document ID: <code>{messageId}</code>
+                  <FaCheck /> Connected to Firestore
                 </p>
               )}
               {formData.lastUpdated && (

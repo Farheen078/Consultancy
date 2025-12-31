@@ -1,4 +1,4 @@
-// src/components/Admin/AdminPartners.jsx - COMPLETE
+// src/components/Admin/AdminPartners.jsx - UPDATED
 import React, { useState, useEffect } from 'react';
 import { 
   collection, 
@@ -29,7 +29,8 @@ import {
   FaImage,
   FaBuilding,
   FaGlobe,
-  FaExternalLinkAlt
+  FaExternalLinkAlt,
+  FaExclamationTriangle
 } from 'react-icons/fa';
 
 export default function AdminPartners() {
@@ -43,21 +44,23 @@ export default function AdminPartners() {
   const [uploading, setUploading] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [imageSource, setImageSource] = useState('url');
+  const [imageErrors, setImageErrors] = useState({});
+  const [orderError, setOrderError] = useState('');
   
   // Form data
   const [formData, setFormData] = useState({
     // Basic Information
     title: '',
-    type: 'Accredited By', // Options: Accredited By, Partners, A Member Of
+    type: 'Accredited By',
     description: '',
     websiteUrl: '',
     
-    // Media
-    image: '',
-    logo: '',
+    // Image URL
+    imageUrl: '',
     
     // Display Settings
-    order: 1,
+    order: '',
     active: true
   });
 
@@ -81,15 +84,21 @@ export default function AdminPartners() {
       
       const partnersList = [];
       querySnapshot.forEach((doc) => {
+        const data = doc.data();
         partnersList.push({
           id: doc.id,
-          ...doc.data()
+          ...data,
+          order: data.order || 999 // Default to high number if no order
         });
       });
       
-      setPartners(partnersList);
-      setFilteredPartners(partnersList);
-      console.log('✅ Loaded', partnersList.length, 'partners from Firestore');
+      // Sort by order
+      const sortedPartners = partnersList.sort((a, b) => a.order - b.order);
+      
+      setPartners(sortedPartners);
+      setFilteredPartners(sortedPartners);
+      console.log('✅ Loaded', sortedPartners.length, 'partners from Firestore');
+      console.log('📋 Partner orders:', sortedPartners.map(p => `${p.title}: ${p.order}`));
     } catch (error) {
       console.error('❌ Error fetching partners:', error);
       alert('Failed to load partners: ' + error.message);
@@ -102,6 +111,28 @@ export default function AdminPartners() {
   useEffect(() => {
     fetchPartners();
   }, []);
+
+  // Calculate next available order number
+  const getNextAvailableOrder = () => {
+    if (partners.length === 0) return 1;
+    
+    // Get all existing order numbers
+    const existingOrders = partners.map(p => p.order).filter(o => o !== undefined);
+    
+    if (existingOrders.length === 0) return 1;
+    
+    // Find the highest order number
+    const maxOrder = Math.max(...existingOrders);
+    
+    // Check for gaps in order numbers
+    for (let i = 1; i <= maxOrder + 1; i++) {
+      if (!existingOrders.includes(i)) {
+        return i;
+      }
+    }
+    
+    return maxOrder + 1;
+  };
 
   // Filter partners based on search term
   useEffect(() => {
@@ -116,7 +147,9 @@ export default function AdminPartners() {
       (partner.type && partner.type.toLowerCase().includes(searchTerm.toLowerCase()))
     );
     
-    setFilteredPartners(filtered);
+    // Sort filtered partners by order
+    const sortedFiltered = filtered.sort((a, b) => a.order - b.order);
+    setFilteredPartners(sortedFiltered);
   }, [searchTerm, partners]);
 
   // Handle form input changes
@@ -126,8 +159,13 @@ export default function AdminPartners() {
     setFormData(prev => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : 
-              (name === 'order' ? parseInt(value) || 1 : value)
+              (name === 'order' ? (value === '' ? '' : parseInt(value) || 1) : value)
     }));
+    
+    // Clear order error when user types
+    if (name === 'order') {
+      setOrderError('');
+    }
   };
 
   // Handle image selection
@@ -140,9 +178,9 @@ export default function AdminPartners() {
         return;
       }
       
-      // Validate file size (max 5MB)
-      if (file.size > 5 * 1024 * 1024) {
-        alert('Image size should be less than 5MB');
+      // Validate file size (max 2MB)
+      if (file.size > 2 * 1024 * 1024) {
+        alert('Image size should be less than 2MB');
         return;
       }
       
@@ -159,7 +197,7 @@ export default function AdminPartners() {
 
   // Upload image to Firebase Storage
   const uploadImage = async () => {
-    if (!imageFile) return formData.image;
+    if (!imageFile) return '';
     
     setUploading(true);
     try {
@@ -176,6 +214,7 @@ export default function AdminPartners() {
       return downloadURL;
     } catch (error) {
       console.error('❌ Error uploading image:', error);
+      alert('Image upload failed: ' + error.message);
       throw error;
     } finally {
       setUploading(false);
@@ -184,20 +223,33 @@ export default function AdminPartners() {
 
   // Reset form
   const resetForm = () => {
+    const nextOrder = getNextAvailableOrder();
     setFormData({
       title: '',
       type: 'Accredited By',
       description: '',
       websiteUrl: '',
-      image: '',
-      logo: '',
-      order: partners.length + 1,
+      imageUrl: '',
+      order: nextOrder,
       active: true
     });
     setImageFile(null);
     setImagePreview('');
     setEditingId(null);
     setShowPreview(false);
+    setImageSource('url');
+    setOrderError('');
+  };
+
+  // Check if order number is available
+  const isOrderAvailable = (order) => {
+    // If editing, check if order is being used by other partners
+    if (editingId) {
+      const otherPartners = partners.filter(p => p.id !== editingId);
+      return !otherPartners.some(p => p.order === order);
+    } else {
+      return !partners.some(p => p.order === order);
+    }
   };
 
   // Validate form
@@ -207,13 +259,27 @@ export default function AdminPartners() {
       return false;
     }
 
-    if (!formData.description.trim()) {
-      alert('Please enter description');
+    // Validate order
+    const order = parseInt(formData.order);
+    if (isNaN(order) || order < 1) {
+      setOrderError('Order must be a positive number');
       return false;
     }
 
-    if (!formData.image && !imageFile) {
-      alert('Please upload a logo/image');
+    // Check if order is already taken
+    if (!isOrderAvailable(order)) {
+      setOrderError(`Order ${order} is already taken by another partner`);
+      return false;
+    }
+
+    // Check if we have at least one image source
+    if (imageSource === 'url' && !formData.imageUrl.trim() && !formData.image) {
+      alert('Please enter an image URL');
+      return false;
+    }
+
+    if (imageSource === 'upload' && !imageFile && !formData.image) {
+      alert('Please select an image to upload');
       return false;
     }
 
@@ -227,12 +293,20 @@ export default function AdminPartners() {
     if (!validateForm()) return;
 
     try {
-      let imageUrl = formData.image;
+      let finalImageUrl = '';
       
-      // Upload new image if selected
-      if (imageFile) {
-        imageUrl = await uploadImage();
+      if (imageSource === 'upload' && imageFile) {
+        // Upload image
+        finalImageUrl = await uploadImage();
+      } else if (imageSource === 'url' && formData.imageUrl.trim()) {
+        // Use URL
+        finalImageUrl = formData.imageUrl.trim();
+      } else if (formData.image) {
+        // Keep existing image if editing
+        finalImageUrl = formData.image;
       }
+
+      const order = parseInt(formData.order);
 
       const partnerData = {
         // Basic Information
@@ -241,12 +315,11 @@ export default function AdminPartners() {
         description: formData.description.trim(),
         websiteUrl: formData.websiteUrl.trim(),
         
-        // Media
-        image: imageUrl || '',
-        logo: imageUrl || '', // Same as image for now
+        // Image
+        image: finalImageUrl,
         
         // Display Settings
-        order: formData.order,
+        order: order,
         active: formData.active,
         updatedAt: new Date()
       };
@@ -280,13 +353,15 @@ export default function AdminPartners() {
       type: partner.type || 'Accredited By',
       description: partner.description || '',
       websiteUrl: partner.websiteUrl || '',
+      imageUrl: '',
       image: partner.image || '',
-      logo: partner.logo || partner.image || '',
-      order: partner.order || partners.length + 1,
+      order: partner.order || getNextAvailableOrder(),
       active: partner.active !== false
     });
     setEditingId(partner.id);
     setImagePreview(partner.image || '');
+    setImageSource(partner.image ? 'url' : 'url');
+    setOrderError('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -322,56 +397,104 @@ export default function AdminPartners() {
     }
   };
 
-  // Move partner order
+  // Move partner order up/down - FIXED
   const moveOrder = async (id, direction) => {
-    const partner = partners.find(p => p.id === id);
-    if (!partner) return;
-
-    const currentOrder = partner.order || 999;
-    let newOrder;
+    // Get sorted partners
+    const sortedPartners = [...partners].sort((a, b) => a.order - b.order);
+    const currentIndex = sortedPartners.findIndex(p => p.id === id);
     
-    if (direction === 'up') {
-      newOrder = currentOrder - 1;
-      if (newOrder < 1) return; // Can't go below 1
-    } else {
-      newOrder = currentOrder + 1;
+    if (direction === 'up' && currentIndex > 0) {
+      // Swap with partner above
+      const partner = sortedPartners[currentIndex];
+      const partnerAbove = sortedPartners[currentIndex - 1];
+      
+      await swapOrders(partner, partnerAbove);
+    } else if (direction === 'down' && currentIndex < sortedPartners.length - 1) {
+      // Swap with partner below
+      const partner = sortedPartners[currentIndex];
+      const partnerBelow = sortedPartners[currentIndex + 1];
+      
+      await swapOrders(partner, partnerBelow);
     }
-    
-    // Find partner at new order position
-    const swapPartner = partners.find(p => (p.order || 999) === newOrder);
-    
+  };
+
+  // Swap orders between two partners - FIXED
+  const swapOrders = async (partner1, partner2) => {
     try {
-      // Update both partners in Firestore
-      await updateDoc(doc(db, 'partners', id), { 
-        order: newOrder,
+      // Temporarily set partner1 to a high number to avoid duplicate
+      await updateDoc(doc(db, 'partners', partner1.id), { 
+        order: 9999,
         updatedAt: new Date()
       });
       
-      if (swapPartner) {
-        await updateDoc(doc(db, 'partners', swapPartner.id), { 
-          order: currentOrder,
-          updatedAt: new Date()
-        });
-      }
+      // Set partner2 to partner1's original order
+      await updateDoc(doc(db, 'partners', partner2.id), { 
+        order: partner1.order,
+        updatedAt: new Date()
+      });
       
-      console.log('✅ Changed order for partner:', partner.title);
+      // Set partner1 to partner2's original order
+      await updateDoc(doc(db, 'partners', partner1.id), { 
+        order: partner2.order,
+        updatedAt: new Date()
+      });
+      
+      console.log(`✅ Swapped orders: ${partner1.title} (${partner2.order}) ↔ ${partner2.title} (${partner1.order})`);
       fetchPartners();
     } catch (error) {
-      console.error('❌ Error updating order:', error);
+      console.error('❌ Error swapping orders:', error);
       alert('Failed to update order: ' + error.message);
+    }
+  };
+
+  // Get preview image
+  const getPreviewImage = () => {
+    if (imageSource === 'upload' && imagePreview) {
+      return imagePreview;
+    } else if (imageSource === 'url' && formData.imageUrl) {
+      return formData.imageUrl;
+    } else if (formData.image) {
+      return formData.image;
+    }
+    return '';
+  };
+
+  // Handle image error
+  const handleImageError = (e, imageUrl) => {
+    setImageErrors(prev => ({
+      ...prev,
+      [imageUrl]: true
+    }));
+    
+    if (e.target) {
+      e.target.style.display = 'none';
     }
   };
 
   // Preview how it will look
   const renderPreview = () => {
+    const previewImage = getPreviewImage();
+    const hasError = imageErrors[previewImage];
+    
     return (
       <div className="sdc-partner-preview">
         <h3><FaEye /> Preview - How it will appear on website:</h3>
         <div className="sdc-partner-preview-grid">
           <div className="sdc-partner-preview-card">
-            {imagePreview && (
+            {previewImage && !hasError ? (
               <div className="sdc-partner-preview-image">
-                <img src={imagePreview} alt="Partner Preview" />
+                <img 
+                  src={previewImage} 
+                  alt="Partner Preview" 
+                  onError={(e) => handleImageError(e, previewImage)}
+                />
+              </div>
+            ) : (
+              <div className="sdc-partner-preview-image preview-error">
+                <div className="preview-error-message">
+                  <FaImage />
+                  <span>Image not available</span>
+                </div>
               </div>
             )}
             
@@ -383,7 +506,7 @@ export default function AdminPartners() {
                 {formData.title || 'Partner Name'}
               </h4>
               <p className="sdc-partner-preview-description">
-                {formData.description || 'Partner description will appear here...'}
+                {formData.description || 'No description provided'}
               </p>
               
               {formData.websiteUrl && (
@@ -395,6 +518,82 @@ export default function AdminPartners() {
             </div>
           </div>
         </div>
+      </div>
+    );
+  };
+
+  // Get available order numbers
+  const getAvailableOrders = () => {
+    const existingOrders = partners.map(p => p.order).filter(o => o !== undefined);
+    const maxOrder = existingOrders.length > 0 ? Math.max(...existingOrders) : 0;
+    
+    const suggestions = [];
+    
+    for (let i = 1; i <= maxOrder + 3; i++) {
+      if (!existingOrders.includes(i)) {
+        suggestions.push(i);
+      }
+    }
+    
+    return suggestions.slice(0, 5);
+  };
+
+  // Component for rendering partner logo
+  const PartnerLogo = ({ image, title, className = '' }) => {
+    const hasError = imageErrors[image];
+    
+    if (!image || hasError) {
+      return (
+        <div className={`sdc-admin-no-logo ${className}`}>
+          <FaImage />
+          <small>No Logo</small>
+        </div>
+      );
+    }
+    
+    return (
+      <img 
+        src={image} 
+        alt={title} 
+        className={`sdc-admin-partner-logo ${className}`}
+        onError={(e) => handleImageError(e, image)}
+      />
+    );
+  };
+
+  // Component for rendering preview image
+  const PreviewImage = ({ src, alt, className = '' }) => {
+    const hasError = imageErrors[src];
+    
+    if (!src || hasError) {
+      return (
+        <div className={`preview-error ${className}`}>
+          <FaImage />
+          <span>Image not available</span>
+        </div>
+      );
+    }
+    
+    return (
+      <img 
+        src={src} 
+        alt={alt} 
+        className={className}
+        onError={(e) => handleImageError(e, src)}
+      />
+    );
+  };
+
+  // Show order suggestions
+  const renderOrderSuggestions = () => {
+    const availableOrders = getAvailableOrders();
+    const currentOrders = partners.map(p => p.order).sort((a, b) => a - b);
+    
+    return (
+      <div className="sdc-order-suggestions">
+        <small>Available orders: {availableOrders.join(', ')}</small>
+        <br />
+        <small>Current orders: {currentOrders.join(', ')}</small>
       </div>
     );
   };
@@ -460,7 +659,7 @@ export default function AdminPartners() {
 
             <div className="sdc-admin-form-group">
               <label htmlFor="description">
-                Description <span className="required">*</span>
+                Description (Optional)
               </label>
               <textarea
                 id="description"
@@ -468,12 +667,11 @@ export default function AdminPartners() {
                 value={formData.description}
                 onChange={handleInputChange}
                 placeholder="Brief description of the partnership or accreditation"
-                required
                 rows="3"
                 className="sdc-admin-textarea"
                 maxLength="200"
               />
-              <small>{formData.description.length}/200 characters</small>
+              <small>{formData.description.length}/200 characters (optional)</small>
             </div>
 
             <div className="sdc-admin-form-row">
@@ -495,18 +693,26 @@ export default function AdminPartners() {
 
               <div className="sdc-admin-form-group">
                 <label htmlFor="order">
-                  Display Order
+                  Display Order <span className="required">*</span>
                 </label>
-                <input
-                  type="number"
-                  id="order"
-                  name="order"
-                  value={formData.order}
-                  onChange={handleInputChange}
-                  min="1"
-                  className="sdc-admin-input"
-                />
-                <small>Lower numbers appear first</small>
+                <div className="sdc-order-input-container">
+                  <input
+                    type="number"
+                    id="order"
+                    name="order"
+                    value={formData.order}
+                    onChange={handleInputChange}
+                    min="1"
+                    required
+                    className={`sdc-admin-input ${orderError ? 'error' : ''}`}
+                  />
+                  {orderError && (
+                    <div className="sdc-order-error">
+                      <FaExclamationTriangle /> {orderError}
+                    </div>
+                  )}
+                </div>
+                {renderOrderSuggestions()}
               </div>
             </div>
           </div>
@@ -517,63 +723,119 @@ export default function AdminPartners() {
               <FaImage /> Logo/Image
             </h3>
             
+            {/* Image Source Selection */}
             <div className="sdc-admin-form-group">
-              <label htmlFor="image">
-                Partner Logo/Image <span className="required">*</span>
-                <small> - Recommended: 200x100px, PNG with transparent background</small>
-              </label>
-              
-              <div className="sdc-admin-image-upload-container">
-                {/* Image Preview */}
-                {(imagePreview || formData.image) && (
-                  <div className="sdc-admin-image-preview">
-                    <img 
-                      src={imagePreview || formData.image} 
-                      alt="Preview" 
-                    />
-                    <button
-                      type="button"
-                      className="sdc-admin-remove-image"
-                      onClick={() => {
-                        setImagePreview('');
-                        setImageFile(null);
-                        setFormData({...formData, image: ''});
-                      }}
-                      title="Remove image"
-                    >
-                      <FaTimes />
-                    </button>
-                  </div>
-                )}
-
-                {/* Upload Button */}
-                <div className="sdc-admin-upload-area">
-                  <input
-                    type="file"
-                    id="image-upload"
-                    accept="image/*"
-                    onChange={handleImageSelect}
-                    className="sdc-admin-file-input"
-                  />
-                  <label htmlFor="image-upload" className="sdc-admin-upload-label">
-                    <FaUpload className="sdc-admin-upload-icon" />
-                    <span>
-                      {imageFile ? 'Change Logo' : 'Upload Partner Logo'}
-                    </span>
-                    <small>Click to select image file</small>
-                  </label>
-                  
-                  {imageFile && (
-                    <div className="sdc-admin-file-info">
-                      <span className="sdc-admin-file-name">{imageFile.name}</span>
-                      <span className="sdc-admin-file-size">
-                        {(imageFile.size / 1024).toFixed(1)} KB
-                      </span>
-                    </div>
-                  )}
-                </div>
+              <label>Image Source</label>
+              <div className="sdc-admin-image-source-buttons">
+                <button
+                  type="button"
+                  className={`sdc-admin-image-source-btn ${imageSource === 'url' ? 'active' : ''}`}
+                  onClick={() => setImageSource('url')}
+                >
+                  Use Image URL
+                </button>
+                <button
+                  type="button"
+                  className={`sdc-admin-image-source-btn ${imageSource === 'upload' ? 'active' : ''}`}
+                  onClick={() => setImageSource('upload')}
+                >
+                  Upload Image
+                </button>
               </div>
             </div>
+
+            {/* URL Input */}
+            {imageSource === 'url' && (
+              <div className="sdc-admin-form-group">
+                <label htmlFor="imageUrl">
+                  Image URL <span className="required">*</span>
+                </label>
+                <input
+                  type="url"
+                  id="imageUrl"
+                  name="imageUrl"
+                  value={formData.imageUrl}
+                  onChange={handleInputChange}
+                  placeholder="https://example.com/logo.png"
+                  required={imageSource === 'url'}
+                  className="sdc-admin-input"
+                />
+                <small>Paste direct image URL (JPG, PNG, SVG). Recommended for faster saving.</small>
+              </div>
+            )}
+
+            {/* Upload Input */}
+            {imageSource === 'upload' && (
+              <div className="sdc-admin-form-group">
+                <label htmlFor="image">
+                  Upload Image <span className="required">*</span>
+                  <small> - Max 2MB, JPG/PNG/SVG</small>
+                </label>
+                
+                <div className="sdc-admin-image-upload-container">
+                  {/* Image Preview */}
+                  {(imagePreview || formData.image) && (
+                    <div className="sdc-admin-image-preview">
+                      <PreviewImage 
+                        src={imagePreview || formData.image} 
+                        alt="Preview" 
+                      />
+                      <button
+                        type="button"
+                        className="sdc-admin-remove-image"
+                        onClick={() => {
+                          setImagePreview('');
+                          setImageFile(null);
+                        }}
+                        title="Remove image"
+                      >
+                        <FaTimes />
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Upload Button */}
+                  <div className="sdc-admin-upload-area">
+                    <input
+                      type="file"
+                      id="image-upload"
+                      accept="image/*"
+                      onChange={handleImageSelect}
+                      className="sdc-admin-file-input"
+                    />
+                    <label htmlFor="image-upload" className="sdc-admin-upload-label">
+                      <FaUpload className="sdc-admin-upload-icon" />
+                      <span>
+                        {imageFile ? 'Change Image' : 'Choose Image'}
+                      </span>
+                      <small>Click to select image file</small>
+                    </label>
+                    
+                    {imageFile && (
+                      <div className="sdc-admin-file-info">
+                        <span className="sdc-admin-file-name">{imageFile.name}</span>
+                        <span className="sdc-admin-file-size">
+                          {(imageFile.size / 1024).toFixed(1)} KB
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Preview Image */}
+            {(imagePreview || formData.imageUrl || formData.image) && (
+              <div className="sdc-admin-form-group">
+                <label>Preview:</label>
+                <div className="sdc-admin-current-preview">
+                  <PreviewImage 
+                    src={getPreviewImage()} 
+                    alt="Current Preview" 
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           {/* SECTION 3: Display Settings */}
@@ -704,7 +966,7 @@ export default function AdminPartners() {
                 </tr>
               </thead>
               <tbody>
-                {filteredPartners.map((partner) => (
+                {filteredPartners.sort((a, b) => a.order - b.order).map((partner) => (
                   <tr key={partner.id} className={!partner.active ? 'inactive' : ''}>
                     <td className="sdc-admin-order-cell">
                       <div className="sdc-admin-order-controls">
@@ -716,10 +978,10 @@ export default function AdminPartners() {
                         >
                           <FaArrowUp />
                         </button>
-                        <span className="sdc-admin-order-number">{partner.order || 'N/A'}</span>
+                        <span className="sdc-admin-order-number">{partner.order}</span>
                         <button
                           onClick={() => moveOrder(partner.id, 'down')}
-                          disabled={partner.order === partners.length}
+                          disabled={partner.order === partners[partners.length - 1]?.order}
                           className="sdc-admin-order-btn"
                           title="Move down"
                         >
@@ -729,14 +991,10 @@ export default function AdminPartners() {
                     </td>
                     
                     <td className="sdc-admin-logo-cell">
-                      {partner.image ? (
-                        <img src={partner.image} alt={partner.title} className="sdc-admin-partner-logo" />
-                      ) : (
-                        <div className="sdc-admin-no-logo">
-                          <FaImage />
-                          <small>No Logo</small>
-                        </div>
-                      )}
+                      <PartnerLogo 
+                        image={partner.image} 
+                        title={partner.title} 
+                      />
                     </td>
                     
                     <td className="sdc-admin-info-cell">
@@ -744,7 +1002,8 @@ export default function AdminPartners() {
                         <strong>{partner.title}</strong>
                       </div>
                       <small className="sdc-admin-partner-desc">
-                        {partner.description?.substring(0, 80)}{partner.description?.length > 80 ? '...' : ''}
+                        {partner.description?.substring(0, 80) || 'No description'}
+                        {partner.description?.length > 80 ? '...' : ''}
                       </small>
                       <br />
                       <small className="sdc-admin-date">

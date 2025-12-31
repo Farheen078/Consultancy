@@ -1,6 +1,8 @@
-// src/components/Home/LatestNews.jsx
-import React from "react";
+// src/components/Home/LatestNews.jsx - FIXED to show all partners
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { collection, getDocs, query, orderBy } from "firebase/firestore";
+import { db } from "../../firebase-config";
 import "./LatestNews.css";
 
 import ln1 from "../../assets/home/ln1.webp";
@@ -12,6 +14,10 @@ import webb from "../../assets/home/Screenshot (212).png";
 import web3 from "../../assets/home/web4.png";
 
 export default function LatestNews() {
+  const [partners, setPartners] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Static news data
   const newsData = [
     {
       id: 1,
@@ -36,7 +42,8 @@ export default function LatestNews() {
     }
   ];
 
-  const partnersData = [
+  // Static fallback partners
+  const staticPartners = [
     {
       title: "Accredited By",
       image: web1,
@@ -56,6 +63,65 @@ export default function LatestNews() {
       description: "Education Promotion Council"
     }
   ];
+
+  // Fetch partners from Firestore - FIXED
+  useEffect(() => {
+    const fetchPartners = async () => {
+      try {
+        setLoading(true);
+        const partnersRef = collection(db, "partners");
+        const q = query(partnersRef, orderBy("order", "asc"));
+        const querySnapshot = await getDocs(q);
+        
+        const partnersList = [];
+        querySnapshot.forEach((doc) => {
+          const data = doc.data();
+          
+          // Only include active partners (active is true or undefined)
+          if (data.active !== false) {
+            const partner = {
+              id: doc.id,
+              order: data.order || 999,
+              title: data.type || "Partner",
+              image: data.image || "",
+              link: data.websiteUrl || "#",
+              description: data.description || data.title || "Partner description"
+            };
+            
+            partnersList.push(partner);
+          }
+        });
+        
+        // Sort by order
+        partnersList.sort((a, b) => a.order - b.order);
+        
+        if (partnersList.length > 0) {
+          setPartners(partnersList);
+          console.log("✅ Loaded partners for homepage:", partnersList.length);
+        } else {
+          // Fallback to static data
+          setPartners(staticPartners);
+          console.log("⚠️ Using static partners data");
+        }
+        
+      } catch (error) {
+        console.error("❌ Error fetching partners:", error);
+        // Fallback to static data on error
+        setPartners(staticPartners);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPartners();
+  }, []);
+
+  // Handle image error
+  const handleImageError = (e, index) => {
+    const fallbackImages = [web1, webb, web3];
+    const fallbackIndex = Math.min(index, fallbackImages.length - 1);
+    e.target.src = fallbackImages[fallbackIndex];
+  };
 
   return (
     <section className="latest-news-wrapper">
@@ -103,34 +169,53 @@ export default function LatestNews() {
         </div>
       </div>
 
-      {/* PARTNERS SECTION */}
+      {/* PARTNERS SECTION - UPDATED */}
       <div className="latest-partners-section">
         <div className="latest-partners-header">
           <h2 className="latest-partners-title">Our Accreditations & Partners</h2>
           <p className="latest-partners-subtitle">Trusted by leading global education bodies</p>
         </div>
 
-        <div className="latest-partners-grid">
-          {partnersData.map((partner, index) => (
-            <div 
-              key={index}
-              className="latest-partner-card"
-              onClick={() => window.open(partner.link, '_blank')}
-            >
-              <div className="latest-partner-image-container">
-                <img 
-                  src={partner.image}
-                  alt={partner.title}
-                  className="latest-partner-image"
-                />
+        {loading ? (
+          <div className="loading-partners">
+            <p>Loading partners...</p>
+          </div>
+        ) : (
+          <div className="latest-partners-grid">
+            {partners.map((partner, index) => (
+              <div 
+                key={partner.id || index}
+                className="latest-partner-card"
+                onClick={() => {
+                  if (partner.link && partner.link !== "#") {
+                    window.open(partner.link, '_blank', 'noopener,noreferrer');
+                  }
+                }}
+                style={{ cursor: partner.link && partner.link !== "#" ? 'pointer' : 'default' }}
+              >
+                <div className="latest-partner-image-container">
+                  <img 
+                    src={partner.image}
+                    alt={partner.title}
+                    className="latest-partner-image"
+                    onError={(e) => handleImageError(e, index)}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="latest-partner-content">
+                  <h4 className="latest-partner-title">{partner.title}</h4>
+                  <p className="latest-partner-description">{partner.description}</p>
+                </div>
               </div>
-              <div className="latest-partner-content">
-                <h4 className="latest-partner-title">{partner.title}</h4>
-                <p className="latest-partner-description">{partner.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
+        
+        {!loading && partners.length === 0 && (
+          <div className="no-partners">
+            <p>No partners found. Please add partners from the admin panel.</p>
+          </div>
+        )}
       </div>
     </section>
   );
